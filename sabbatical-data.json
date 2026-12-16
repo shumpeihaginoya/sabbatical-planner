@@ -528,6 +528,17 @@
       "endSlot": 47,
       "startBudget": "",
       "endBudget": ""
+    },
+    {
+      "id": "loc_1797439382444",
+      "name": {
+        "ja": "欧州周回"
+      },
+      "color": "#8e44ad",
+      "startSlot": 16,
+      "endSlot": 18,
+      "startBudget": "",
+      "endBudget": ""
     }
   ],
   "budgets": [
