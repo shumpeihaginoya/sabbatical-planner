@@ -652,6 +652,7 @@ let S={
     {id:'b1',name:{ja:'合算枠（個人研究費＋学会等研究出張旅費）',en:'Combined (personal research + conference travel)',es:'Combinado'},abbrev:{ja:'個研',en:'PR',es:'PI'}},
     {id:'b2',name:{ja:'海外研究発表旅費',en:'Overseas research presentation travel',es:'Viaje de presentación'},abbrev:{ja:'海外',en:'OV',es:'EXT'}},
     {id:'b3',name:{ja:'サバティカル旅費',en:'Sabbatical travel',es:'Viaje sabático'},abbrev:{ja:'サバ',en:'SAB',es:'SAB'}},
+    {id:'b4',name:{ja:'私費',en:'Personal funds',es:'Fondos personales'},abbrev:{ja:'私費',en:'PF',es:'PF'}},
   ],
   collapsed:{},
   locSlotVersion:2, // 1=half-month(24), 2=quarter-month(48)
@@ -683,6 +684,7 @@ function migrateSlots(){
     {id:'b1',name:{ja:'合算枠（個人研究費＋学会等研究出張旅費）',en:'Combined (personal research + conference travel)',es:'Combinado'},abbrev:{ja:'個研',en:'PR',es:'PI'}},
     {id:'b2',name:{ja:'海外研究発表旅費',en:'Overseas research presentation travel',es:'Viaje de presentación'},abbrev:{ja:'海外',en:'OV',es:'EXT'}},
     {id:'b3',name:{ja:'サバティカル旅費',en:'Sabbatical travel',es:'Viaje sabático'},abbrev:{ja:'サバ',en:'SAB',es:'SAB'}},
+    {id:'b4',name:{ja:'私費',en:'Personal funds',es:'Fondos personales'},abbrev:{ja:'私費',en:'PF',es:'PF'}},
   ];
   if(!S.locSlotVersion||S.locSlotVersion<2){
     S.locItems.forEach(loc=>{loc.startSlot*=2;loc.endSlot=loc.endSlot*2+1;});
@@ -1996,14 +1998,14 @@ if(S.items.length===0&&S.locItems.length===0){
   ];
   S.locItems=[
     {id:'loc_1',name:{ja:'東京',en:'Tokyo',es:'Tokio'},color:'#2980b9',startSlot:8,endSlot:11,startBudget:'',endBudget:''},
-    {id:'loc_1797400000001',name:{ja:'イスタンブール／トゥルク／タリン',en:'Istanbul / Turku / Tallinn',es:'Estambul / Turku / Tallin'},color:'#8e44ad',startSlot:12,endSlot:15,startBudget:'',endBudget:''},
-    {id:'loc_3',name:{ja:'ビリニュス',en:'Vilnius',es:'Vilna'},color:'#f39c12',startSlot:16,endSlot:31,startBudget:'',endBudget:''},
+    {id:'loc_1797400000001',name:{ja:'イスタンブール／トゥルク／タリン',en:'Istanbul / Turku / Tallinn',es:'Estambul / Turku / Tallin'},color:'#8e44ad',startSlot:12,endSlot:15,startBudget:'b2',endBudget:'b1'},
+    {id:'loc_3',name:{ja:'ビリニュス',en:'Vilnius',es:'Vilna'},color:'#f39c12',startSlot:16,endSlot:31,startBudget:'b3',endBudget:'b3'},
     {id:'loc_5',name:{ja:'東京',en:'Tokyo',es:'Tokio'},color:'#2980b9',startSlot:32,endSlot:35,startBudget:'',endBudget:''},
-    {id:'loc_2',name:{ja:'チェンマイ',en:'',es:''},color:'#2c3e50',startSlot:36,endSlot:39,startBudget:'',endBudget:''},
-    {id:'loc_4',name:{ja:'メキシコ',en:'Mexico',es:'México'},color:'#16a085',startSlot:40,endSlot:43,startBudget:'',endBudget:''},
-    {id:'loc_1776690773528',name:{ja:'シェムリアップ／カンポット',en:'',es:''},color:'#d35400',startSlot:44,endSlot:45,startBudget:'',endBudget:''},
-    {id:'loc_1797400000002',name:{ja:'シャルジャ',en:'Sharjah',es:'Sharjah'},color:'#d4880c',startSlot:40,endSlot:43,startBudget:'',endBudget:''},
-    {id:'loc_1776007775859',name:{ja:'ダラット／ダナン／ホイアン',en:'',es:''},color:'#c0392b',startSlot:44,endSlot:47,startBudget:'',endBudget:''},
+    {id:'loc_2',name:{ja:'チェンマイ',en:'',es:''},color:'#2c3e50',startSlot:36,endSlot:39,startBudget:'b4',endBudget:'b4'},
+    {id:'loc_4',name:{ja:'メキシコ',en:'Mexico',es:'México'},color:'#16a085',startSlot:40,endSlot:43,startBudget:'b4',endBudget:'b4'},
+    {id:'loc_1776690773528',name:{ja:'シェムリアップ／カンポット',en:'',es:''},color:'#d35400',startSlot:44,endSlot:45,startBudget:'b4',endBudget:'b4'},
+    {id:'loc_1797400000002',name:{ja:'シャルジャ',en:'Sharjah',es:'Sharjah'},color:'#d4880c',startSlot:40,endSlot:43,startBudget:'b4',endBudget:'b4'},
+    {id:'loc_1776007775859',name:{ja:'ダラット／ダナン／ホイアン',en:'',es:''},color:'#c0392b',startSlot:44,endSlot:47,startBudget:'b4',endBudget:'b4'},
     {id:'loc_1776001040889',name:{ja:'東京',en:'Tokyo',es:'Tokio'},color:'#2980b9',startSlot:46,endSlot:47,startBudget:'',endBudget:''},
   ];
 }
