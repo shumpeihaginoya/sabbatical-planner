@@ -394,17 +394,6 @@
       "endSlot": 15
     },
     {
-      "id": "loc_2",
-      "name": {
-        "ja": "チェンマイ",
-        "en": "Chiang Mai",
-        "es": "Chiang Mai"
-      },
-      "color": "#2c3e50",
-      "startSlot": 16,
-      "endSlot": 16
-    },
-    {
       "id": "loc_4",
       "name": {
         "ja": "メキシコ",
