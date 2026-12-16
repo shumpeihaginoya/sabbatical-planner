@@ -539,6 +539,17 @@
       "endSlot": 18,
       "startBudget": "",
       "endBudget": ""
+    },
+    {
+      "id": "loc_1797439421261",
+      "name": {
+        "ja": "トゥルク？"
+      },
+      "color": "#16a085",
+      "startSlot": 11,
+      "endSlot": 11,
+      "startBudget": "",
+      "endBudget": ""
     }
   ],
   "budgets": [
