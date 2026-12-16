@@ -341,7 +341,7 @@
       },
       "color": "#2c3e50",
       "startSlot": 0,
-      "endSlot": 0,
+      "endSlot": 1,
       "startBudgets": [],
       "endBudgets": []
     },
@@ -353,8 +353,8 @@
         "es": ""
       },
       "color": "#d35400",
-      "startSlot": 1,
-      "endSlot": 1,
+      "startSlot": 2,
+      "endSlot": 3,
       "startBudgets": [],
       "endBudgets": []
     },
@@ -366,8 +366,8 @@
         "es": ""
       },
       "color": "#c0392b",
-      "startSlot": 2,
-      "endSlot": 3,
+      "startSlot": 4,
+      "endSlot": 7,
       "startBudgets": [],
       "endBudgets": []
     },
@@ -379,34 +379,47 @@
         "es": "Tokio"
       },
       "color": "#2980b9",
-      "startSlot": 4,
-      "endSlot": 4,
+      "startSlot": 8,
+      "endSlot": 9,
       "startBudgets": [],
       "endBudgets": []
     },
     {
       "id": "loc_1797400000001",
       "name": {
-        "ja": "イスタンブール／ビリニュス",
-        "en": "Istanbul / Vilnius",
-        "es": "Estambul / Vilna"
+        "ja": "イスタンブール",
+        "en": "Istanbul",
+        "es": "Estambul"
       },
       "color": "#8e44ad",
-      "startSlot": 5,
-      "endSlot": 5,
+      "startSlot": 10,
+      "endSlot": 10,
+      "startBudgets": [],
+      "endBudgets": []
+    },
+    {
+      "id": "loc_1797500000004",
+      "name": {
+        "ja": "ビリニュス",
+        "en": "Vilnius",
+        "es": "Vilna"
+      },
+      "color": "#f39c12",
+      "startSlot": 11,
+      "endSlot": 12,
       "startBudgets": [],
       "endBudgets": []
     },
     {
       "id": "loc_1797500000002",
       "name": {
-        "ja": "ビリニュス／タリン",
-        "en": "Vilnius / Tallinn",
-        "es": "Vilna / Tallin"
+        "ja": "タリン",
+        "en": "Tallinn",
+        "es": "Tallin"
       },
-      "color": "#f39c12",
-      "startSlot": 6,
-      "endSlot": 6,
+      "color": "#8e44ad",
+      "startSlot": 13,
+      "endSlot": 13,
       "startBudgets": [],
       "endBudgets": []
     },
@@ -418,8 +431,8 @@
         "es": "Turku"
       },
       "color": "#27ae60",
-      "startSlot": 7,
-      "endSlot": 7,
+      "startSlot": 14,
+      "endSlot": 15,
       "startBudgets": [],
       "endBudgets": []
     },
@@ -431,8 +444,8 @@
         "es": "Vilna"
       },
       "color": "#f39c12",
-      "startSlot": 8,
-      "endSlot": 13,
+      "startSlot": 16,
+      "endSlot": 27,
       "startBudgets": [],
       "endBudgets": []
     },
@@ -442,8 +455,8 @@
         "ja": "クライペダ"
       },
       "color": "#f39c12",
-      "startSlot": 10,
-      "endSlot": 11,
+      "startSlot": 20,
+      "endSlot": 23,
       "startBudgets": [],
       "endBudgets": []
     },
@@ -455,8 +468,8 @@
         "es": "Tokio"
       },
       "color": "#2980b9",
-      "startSlot": 14,
-      "endSlot": 16,
+      "startSlot": 28,
+      "endSlot": 32,
       "startBudgets": [],
       "endBudgets": []
     },
@@ -468,8 +481,8 @@
         "es": "México"
       },
       "color": "#16a085",
-      "startSlot": 17,
-      "endSlot": 22,
+      "startSlot": 33,
+      "endSlot": 45,
       "startBudgets": [],
       "endBudgets": []
     },
@@ -481,8 +494,8 @@
         "es": "Tokio"
       },
       "color": "#2980b9",
-      "startSlot": 23,
-      "endSlot": 23,
+      "startSlot": 46,
+      "endSlot": 47,
       "startBudgets": [],
       "endBudgets": []
     }
