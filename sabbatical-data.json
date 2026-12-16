@@ -341,7 +341,9 @@
       },
       "color": "#2c3e50",
       "startSlot": 0,
-      "endSlot": 0
+      "endSlot": 0,
+      "startBudgets": [],
+      "endBudgets": []
     },
     {
       "id": "loc_1776690773528",
@@ -352,7 +354,9 @@
       },
       "color": "#d35400",
       "startSlot": 1,
-      "endSlot": 1
+      "endSlot": 1,
+      "startBudgets": [],
+      "endBudgets": []
     },
     {
       "id": "loc_1776007775859",
@@ -363,7 +367,9 @@
       },
       "color": "#c0392b",
       "startSlot": 2,
-      "endSlot": 3
+      "endSlot": 3,
+      "startBudgets": [],
+      "endBudgets": []
     },
     {
       "id": "loc_1",
@@ -374,7 +380,9 @@
       },
       "color": "#2980b9",
       "startSlot": 4,
-      "endSlot": 4
+      "endSlot": 4,
+      "startBudgets": [],
+      "endBudgets": []
     },
     {
       "id": "loc_1797400000001",
@@ -385,7 +393,9 @@
       },
       "color": "#8e44ad",
       "startSlot": 5,
-      "endSlot": 5
+      "endSlot": 5,
+      "startBudgets": [],
+      "endBudgets": []
     },
     {
       "id": "loc_1797500000002",
@@ -396,7 +406,9 @@
       },
       "color": "#f39c12",
       "startSlot": 6,
-      "endSlot": 6
+      "endSlot": 6,
+      "startBudgets": [],
+      "endBudgets": []
     },
     {
       "id": "loc_1797500000003",
@@ -407,7 +419,9 @@
       },
       "color": "#27ae60",
       "startSlot": 7,
-      "endSlot": 7
+      "endSlot": 7,
+      "startBudgets": [],
+      "endBudgets": []
     },
     {
       "id": "loc_3",
@@ -418,7 +432,9 @@
       },
       "color": "#f39c12",
       "startSlot": 8,
-      "endSlot": 13
+      "endSlot": 13,
+      "startBudgets": [],
+      "endBudgets": []
     },
     {
       "id": "loc_1797433818392",
@@ -427,7 +443,9 @@
       },
       "color": "#f39c12",
       "startSlot": 10,
-      "endSlot": 11
+      "endSlot": 11,
+      "startBudgets": [],
+      "endBudgets": []
     },
     {
       "id": "loc_5",
@@ -438,7 +456,9 @@
       },
       "color": "#2980b9",
       "startSlot": 14,
-      "endSlot": 16
+      "endSlot": 16,
+      "startBudgets": [],
+      "endBudgets": []
     },
     {
       "id": "loc_4",
@@ -449,7 +469,9 @@
       },
       "color": "#16a085",
       "startSlot": 17,
-      "endSlot": 22
+      "endSlot": 22,
+      "startBudgets": [],
+      "endBudgets": []
     },
     {
       "id": "loc_1776001040889",
@@ -460,7 +482,50 @@
       },
       "color": "#2980b9",
       "startSlot": 23,
-      "endSlot": 23
+      "endSlot": 23,
+      "startBudgets": [],
+      "endBudgets": []
+    }
+  ],
+  "budgets": [
+    {
+      "id": "b1",
+      "name": {
+        "ja": "航空券",
+        "en": "Flights",
+        "es": "Vuelos"
+      },
+      "abbrev": {
+        "ja": "✈",
+        "en": "✈",
+        "es": "✈"
+      }
+    },
+    {
+      "id": "b2",
+      "name": {
+        "ja": "宿泊",
+        "en": "Accommodation",
+        "es": "Alojamiento"
+      },
+      "abbrev": {
+        "ja": "🏨",
+        "en": "🏨",
+        "es": "🏨"
+      }
+    },
+    {
+      "id": "b3",
+      "name": {
+        "ja": "交通費",
+        "en": "Transport",
+        "es": "Transporte"
+      },
+      "abbrev": {
+        "ja": "🚃",
+        "en": "🚃",
+        "es": "🚃"
+      }
     }
   ],
   "collapsed": {
@@ -469,5 +534,6 @@
     "c3": true,
     "c4": true,
     "c_1779892300049": true
-  }
+  },
+  "locSlotVersion": 2
 }
