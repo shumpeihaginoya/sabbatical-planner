@@ -550,6 +550,17 @@
       "endSlot": 11,
       "startBudget": "",
       "endBudget": ""
+    },
+    {
+      "id": "loc_1797440175830",
+      "name": {
+        "ja": "ダナン／ホイアン"
+      },
+      "color": "#c0392b",
+      "startSlot": 42,
+      "endSlot": 45,
+      "startBudget": "",
+      "endBudget": ""
     }
   ],
   "budgets": [
