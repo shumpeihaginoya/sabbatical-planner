@@ -1,0 +1,273 @@
+{
+  "startYear": 2026,
+  "startMonth": 4,
+  "categories": [
+    {
+      "id": "c1",
+      "name": {
+        "ja": "研究",
+        "en": "Research",
+        "es": "Investigación"
+      },
+      "color": "#3c5a9a"
+    },
+    {
+      "id": "c2",
+      "name": {
+        "ja": "ネットワーキング",
+        "en": "Networking",
+        "es": "Redes académicas"
+      },
+      "color": "#b8590c"
+    },
+    {
+      "id": "c3",
+      "name": {
+        "ja": "スキル習得",
+        "en": "Skill Development",
+        "es": "Desarrollo de habilidades"
+      },
+      "color": "#7b2d8b"
+    },
+    {
+      "id": "c4",
+      "name": {
+        "ja": "生活・手続き",
+        "en": "Admin & Life",
+        "es": "Trámites y vida"
+      },
+      "color": "#1a7a6d"
+    }
+  ],
+  "items": [
+    {
+      "id": "ms_1",
+      "title": {
+        "ja": "受入先との研究計画策定",
+        "en": "Develop research plan with host",
+        "es": "Elaborar plan de investigación con anfitrión"
+      },
+      "catId": "c1",
+      "startIdx": 0,
+      "endIdx": 1,
+      "notes": {
+        "ja": "共同研究テーマの確定",
+        "en": "Finalize collaboration themes",
+        "es": "Definir temas de colaboración"
+      },
+      "done": false
+    },
+    {
+      "id": "ms_2",
+      "title": {
+        "ja": "論文A 執筆・投稿",
+        "en": "Write & submit Paper A",
+        "es": "Redactar y enviar Artículo A"
+      },
+      "catId": "c1",
+      "startIdx": 1,
+      "endIdx": 4,
+      "notes": {
+        "ja": "受入先の共著者とレビュー",
+        "en": "Review with host co-authors",
+        "es": "Revisión con coautores anfitriones"
+      },
+      "done": false
+    },
+    {
+      "id": "ms_3",
+      "title": {
+        "ja": "倫理審査申請（UK）",
+        "en": "Ethics application (UK)",
+        "es": "Solicitud de ética (UK)"
+      },
+      "catId": "c1",
+      "startIdx": 1,
+      "endIdx": 2,
+      "notes": {
+        "ja": "受入先大学のIRB",
+        "en": "Host university IRB",
+        "es": "IRB de la universidad anfitriona"
+      },
+      "done": false
+    },
+    {
+      "id": "ms_4",
+      "title": {
+        "ja": "実験データ収集",
+        "en": "Collect experimental data",
+        "es": "Recopilar datos experimentales"
+      },
+      "catId": "c1",
+      "startIdx": 3,
+      "endIdx": 7,
+      "notes": {
+        "ja": "受入先の実験室使用",
+        "en": "Using host lab facilities",
+        "es": "Uso de laboratorio del anfitrión"
+      },
+      "done": false
+    },
+    {
+      "id": "ms_5",
+      "title": {
+        "ja": "データ分析・論文B執筆",
+        "en": "Data analysis & write Paper B",
+        "es": "Análisis de datos y redactar Artículo B"
+      },
+      "catId": "c1",
+      "startIdx": 7,
+      "endIdx": 10,
+      "notes": {
+        "ja": "新データに基づく論文",
+        "en": "Paper based on new data",
+        "es": "Artículo basado en nuevos datos"
+      },
+      "done": false
+    },
+    {
+      "id": "ms_6",
+      "title": {
+        "ja": "受入先の研究セミナーで発表",
+        "en": "Present at host seminar series",
+        "es": "Presentar en seminarios del anfitrión"
+      },
+      "catId": "c2",
+      "startIdx": 2,
+      "endIdx": 2,
+      "notes": {
+        "ja": "研究紹介プレゼン",
+        "en": "Research introduction talk",
+        "es": "Charla de introducción"
+      },
+      "done": false
+    },
+    {
+      "id": "ms_7",
+      "title": {
+        "ja": "国際学会参加・発表",
+        "en": "Attend international conference",
+        "es": "Asistir a conferencia internacional"
+      },
+      "catId": "c2",
+      "startIdx": 5,
+      "endIdx": 5,
+      "notes": {
+        "ja": "BPS Annual Conference等",
+        "en": "e.g. BPS Annual Conference",
+        "es": "Ej. BPS Annual Conference"
+      },
+      "done": false
+    },
+    {
+      "id": "ms_8",
+      "title": {
+        "ja": "他大学訪問・共同研究打合せ",
+        "en": "Visit other universities",
+        "es": "Visitar otras universidades"
+      },
+      "catId": "c2",
+      "startIdx": 4,
+      "endIdx": 8,
+      "notes": {
+        "ja": "Oxford, Cambridge, Edinburgh等",
+        "en": "Oxford, Cambridge, Edinburgh etc.",
+        "es": "Oxford, Cambridge, Edinburgh etc."
+      },
+      "done": false
+    },
+    {
+      "id": "ms_9",
+      "title": {
+        "ja": "統計手法の習得",
+        "en": "Learn new statistical methods",
+        "es": "Aprender nuevos métodos estadísticos"
+      },
+      "catId": "c3",
+      "startIdx": 0,
+      "endIdx": 5,
+      "notes": {
+        "ja": "ベイズ推定・SEM等",
+        "en": "Bayesian inference, SEM etc.",
+        "es": "Inferencia bayesiana, SEM etc."
+      },
+      "done": false
+    },
+    {
+      "id": "ms_10",
+      "title": {
+        "ja": "英語論文ライティング研修",
+        "en": "Academic writing course",
+        "es": "Curso de redacción académica"
+      },
+      "catId": "c3",
+      "startIdx": 1,
+      "endIdx": 3,
+      "notes": {
+        "ja": "大学のアカデミックスキルセンター",
+        "en": "University academic skills centre",
+        "es": "Centro de habilidades académicas"
+      },
+      "done": false
+    },
+    {
+      "id": "ms_11",
+      "title": {
+        "ja": "渡航準備・VISA手続き",
+        "en": "Travel prep & visa",
+        "es": "Preparación de viaje y visa"
+      },
+      "catId": "c4",
+      "startIdx": 0,
+      "endIdx": 0,
+      "notes": {
+        "ja": "在留届・保険・住居手配",
+        "en": "Registration, insurance, housing",
+        "es": "Registro, seguro, alojamiento"
+      },
+      "done": false
+    },
+    {
+      "id": "ms_12",
+      "title": {
+        "ja": "帰国準備・引越し",
+        "en": "Return preparation",
+        "es": "Preparación de regreso"
+      },
+      "catId": "c4",
+      "startIdx": 10,
+      "endIdx": 10,
+      "notes": {
+        "ja": "退去手続き・荷物発送",
+        "en": "Move out, ship belongings",
+        "es": "Mudanza, envío de pertenencias"
+      },
+      "done": false
+    }
+  ],
+  "locItems": [
+    {
+      "id": "loc_1",
+      "name": {
+        "ja": "ロンドン",
+        "en": "London",
+        "es": "Londres"
+      },
+      "color": "#c0392b",
+      "startSlot": 0,
+      "endSlot": 21
+    },
+    {
+      "id": "loc_2",
+      "name": {
+        "ja": "帰国",
+        "en": "Home",
+        "es": "Regreso"
+      },
+      "color": "#2980b9",
+      "startSlot": 22,
+      "endSlot": 23
+    }
+  ],
+  "collapsed": {}
+}
