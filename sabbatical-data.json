@@ -447,6 +447,15 @@
       "color": "#2980b9",
       "startSlot": 23,
       "endSlot": 23
+    },
+    {
+      "id": "loc_1797433818392",
+      "name": {
+        "ja": "クライペダ"
+      },
+      "color": "#f39c12",
+      "startSlot": 10,
+      "endSlot": 11
     }
   ],
   "collapsed": {
