@@ -487,6 +487,13 @@
       "endBudgets": []
     }
   ],
+  "collapsed": {
+    "c1": true,
+    "c2": false,
+    "c3": true,
+    "c4": true,
+    "c_1779892300049": true
+  },
   "budgets": [
     {
       "id": "b1",
@@ -528,12 +535,5 @@
       }
     }
   ],
-  "collapsed": {
-    "c1": true,
-    "c2": false,
-    "c3": true,
-    "c4": true,
-    "c_1779892300049": true
-  },
   "locSlotVersion": 2
 }
