@@ -1,0 +1,479 @@
+{
+  "startYear": 2027,
+  "startMonth": 4,
+  "categories": [
+    {
+      "id": "c1",
+      "name": {
+        "ja": "研究",
+        "en": "Research",
+        "es": "Investigación"
+      },
+      "color": "#3c5a9a"
+    },
+    {
+      "id": "c2",
+      "name": {
+        "ja": "海外滞在・訪問",
+        "en": "Travel & Visits",
+        "es": "Viajes y Visitas"
+      },
+      "color": "#b8590c"
+    },
+    {
+      "id": "c3",
+      "name": {
+        "ja": "スキル習得・勉強",
+        "en": "Skill Development",
+        "es": "Desarrollo de habilidades"
+      },
+      "color": "#7b2d8b"
+    },
+    {
+      "id": "c4",
+      "name": {
+        "ja": "個人プロジェクト・趣味",
+        "en": "Personal Projects",
+        "es": "Proyectos personales"
+      },
+      "color": "#1a7a6d"
+    },
+    {
+      "id": "c_1779892300049",
+      "name": {
+        "ja": "打ち合わせ",
+        "en": "",
+        "es": ""
+      },
+      "color": "#b8590c"
+    }
+  ],
+  "items": [
+    {
+      "id": "ms_1",
+      "title": {
+        "ja": "論文Aの執筆・投稿",
+        "en": "Write & submit Paper A",
+        "es": "Redactar y enviar Artículo A"
+      },
+      "catId": "c1",
+      "startIdx": 0,
+      "endIdx": 2,
+      "notes": {
+        "ja": "共著者レビュー含む",
+        "en": "Including co-author review",
+        "es": "Incluye revisión de coautores"
+      },
+      "done": false
+    },
+    {
+      "id": "ms_2",
+      "title": {
+        "ja": "実験データ収集",
+        "en": "Collect experimental data",
+        "es": "Recopilar datos experimentales"
+      },
+      "catId": "c1",
+      "startIdx": 2,
+      "endIdx": 5,
+      "notes": {
+        "ja": "オンライン実験",
+        "en": "Online experiment",
+        "es": "Experimento en línea"
+      },
+      "done": false
+    },
+    {
+      "id": "ms_1797400000006",
+      "title": {
+        "ja": "中山財団の研究発表会（東京）",
+        "en": "",
+        "es": ""
+      },
+      "catId": "c1",
+      "startIdx": 7,
+      "endIdx": 7,
+      "notes": {
+        "ja": "11月初め。このため10月末に帰国",
+        "en": "",
+        "es": ""
+      },
+      "done": false
+    },
+    {
+      "id": "ms_4",
+      "title": {
+        "ja": "EAPL 2027（イスタンブール）",
+        "en": "EAPL 2027 (Istanbul)",
+        "es": "EAPL 2027 (Estambul)"
+      },
+      "catId": "c2",
+      "startIdx": 2,
+      "endIdx": 2,
+      "notes": {
+        "ja": "6/17〜19",
+        "en": "June 17–19",
+        "es": "17–19 de junio"
+      },
+      "done": false
+    },
+    {
+      "id": "ms_1797400000004",
+      "title": {
+        "ja": "MRUでの講義（約10日）",
+        "en": "",
+        "es": ""
+      },
+      "catId": "c2",
+      "startIdx": 5,
+      "endIdx": 6,
+      "notes": {
+        "ja": "外国人講師招聘支援に採択された場合。1日90分。結果は1月上旬",
+        "en": "",
+        "es": ""
+      },
+      "done": false
+    },
+    {
+      "id": "ms_1797400000005",
+      "title": {
+        "ja": "クライペダ（Aleksandrの授業に同行）",
+        "en": "",
+        "es": ""
+      },
+      "catId": "c2",
+      "startIdx": 5,
+      "endIdx": 5,
+      "notes": {
+        "ja": "誘われている段階",
+        "en": "",
+        "es": ""
+      },
+      "done": false
+    },
+    {
+      "id": "ms_1797400000007",
+      "title": {
+        "ja": "シャルジャ（AUS・Pekka）訪問",
+        "en": "",
+        "es": ""
+      },
+      "catId": "c2",
+      "startIdx": 10,
+      "endIdx": 10,
+      "notes": {
+        "ja": "2月前半（2週間ほど）。2028年のラマダン（1月下旬〜2月下旬の見込み）の時期",
+        "en": "",
+        "es": ""
+      },
+      "done": false
+    },
+    {
+      "id": "ms_5",
+      "title": {
+        "ja": "ベイズ統計の習得",
+        "en": "Learn Bayesian statistics",
+        "es": "Aprender estadística bayesiana"
+      },
+      "catId": "c3",
+      "startIdx": 0,
+      "endIdx": 5,
+      "notes": {
+        "ja": "Stan/brms",
+        "en": "Stan/brms",
+        "es": "Stan/brms"
+      },
+      "done": false
+    },
+    {
+      "id": "ms_6",
+      "title": {
+        "ja": "忍術文献の調査",
+        "en": "Ninjutsu literature survey",
+        "es": "Investigación de literatura ninja"
+      },
+      "catId": "c4",
+      "startIdx": 0,
+      "endIdx": 11,
+      "notes": {
+        "ja": "予備的研究",
+        "en": "Preliminary study",
+        "es": "Estudio preliminar"
+      },
+      "done": false
+    },
+    {
+      "id": "ms_1779892344989",
+      "title": {
+        "ja": "Kristjan＠TallinnU",
+        "en": "",
+        "es": ""
+      },
+      "catId": "c_1779892300049",
+      "startIdx": 2,
+      "endIdx": 2,
+      "notes": {
+        "ja": "成人証人アバター？／6月下旬に訪問（Kristjanは7/15まで）",
+        "en": "",
+        "es": ""
+      },
+      "done": false
+    },
+    {
+      "id": "ms_1779892576351",
+      "title": {
+        "ja": "Jan＠ÅAU",
+        "en": "",
+        "es": ""
+      },
+      "catId": "c_1779892300049",
+      "startIdx": 2,
+      "endIdx": 2,
+      "notes": {
+        "ja": "トゥルク訪問に合わせる（要調整）",
+        "en": "",
+        "es": ""
+      },
+      "done": false
+    },
+    {
+      "id": "ms_1797400000001",
+      "title": {
+        "ja": "Pekka＠フィンランド",
+        "en": "",
+        "es": ""
+      },
+      "catId": "c_1779892300049",
+      "startIdx": 2,
+      "endIdx": 2,
+      "notes": {
+        "ja": "トゥルクの予定（Pekkaは6月からフィンランド）",
+        "en": "",
+        "es": ""
+      },
+      "done": false
+    },
+    {
+      "id": "ms_1797400000002",
+      "title": {
+        "ja": "Aleksandr＠MRU",
+        "en": "",
+        "es": ""
+      },
+      "catId": "c_1779892300049",
+      "startIdx": 3,
+      "endIdx": 6,
+      "notes": {
+        "ja": "国外研究の受入（7/1〜10/31）",
+        "en": "",
+        "es": ""
+      },
+      "done": false
+    },
+    {
+      "id": "ms_1797400000003",
+      "title": {
+        "ja": "Helen＠ルツェルン大学",
+        "en": "",
+        "es": ""
+      },
+      "catId": "c_1779892300049",
+      "startIdx": 4,
+      "endIdx": 4,
+      "notes": {
+        "ja": "仮。ヴィリニュス滞在中に訪問。特定国派遣が採択されたら、RCLの了承を先に確かめる",
+        "en": "",
+        "es": ""
+      },
+      "done": false
+    }
+  ],
+  "locItems": [
+    {
+      "id": "loc_1",
+      "name": {
+        "ja": "東京",
+        "en": "Tokyo",
+        "es": "Tokio"
+      },
+      "color": "#2980b9",
+      "startSlot": 8,
+      "endSlot": 11,
+      "startBudget": "",
+      "endBudget": ""
+    },
+    {
+      "id": "loc_1797400000001",
+      "name": {
+        "ja": "イスタンブール／トゥルク／タリン",
+        "en": "Istanbul / Turku / Tallinn",
+        "es": "Estambul / Turku / Tallin"
+      },
+      "color": "#8e44ad",
+      "startSlot": 12,
+      "endSlot": 15,
+      "startBudget": "b2",
+      "endBudget": "b1"
+    },
+    {
+      "id": "loc_3",
+      "name": {
+        "ja": "ビリニュス",
+        "en": "Vilnius",
+        "es": "Vilna"
+      },
+      "color": "#f39c12",
+      "startSlot": 16,
+      "endSlot": 31,
+      "startBudget": "b3",
+      "endBudget": "b3"
+    },
+    {
+      "id": "loc_5",
+      "name": {
+        "ja": "東京",
+        "en": "Tokyo",
+        "es": "Tokio"
+      },
+      "color": "#2980b9",
+      "startSlot": 32,
+      "endSlot": 35,
+      "startBudget": "",
+      "endBudget": ""
+    },
+    {
+      "id": "loc_2",
+      "name": {
+        "ja": "チェンマイ",
+        "en": "",
+        "es": ""
+      },
+      "color": "#2c3e50",
+      "startSlot": 36,
+      "endSlot": 39,
+      "startBudget": "b4",
+      "endBudget": "b4"
+    },
+    {
+      "id": "loc_4",
+      "name": {
+        "ja": "メキシコ",
+        "en": "Mexico",
+        "es": "México"
+      },
+      "color": "#16a085",
+      "startSlot": 40,
+      "endSlot": 43,
+      "startBudget": "b4",
+      "endBudget": "b4"
+    },
+    {
+      "id": "loc_1776690773528",
+      "name": {
+        "ja": "シェムリアップ／カンポット",
+        "en": "",
+        "es": ""
+      },
+      "color": "#d35400",
+      "startSlot": 44,
+      "endSlot": 45,
+      "startBudget": "b4",
+      "endBudget": "b4"
+    },
+    {
+      "id": "loc_1797400000002",
+      "name": {
+        "ja": "シャルジャ",
+        "en": "Sharjah",
+        "es": "Sharjah"
+      },
+      "color": "#d4880c",
+      "startSlot": 40,
+      "endSlot": 43,
+      "startBudget": "b4",
+      "endBudget": "b4"
+    },
+    {
+      "id": "loc_1776007775859",
+      "name": {
+        "ja": "ダラット／ダナン／ホイアン",
+        "en": "",
+        "es": ""
+      },
+      "color": "#c0392b",
+      "startSlot": 44,
+      "endSlot": 47,
+      "startBudget": "b4",
+      "endBudget": "b4"
+    },
+    {
+      "id": "loc_1776001040889",
+      "name": {
+        "ja": "東京",
+        "en": "Tokyo",
+        "es": "Tokio"
+      },
+      "color": "#2980b9",
+      "startSlot": 46,
+      "endSlot": 47,
+      "startBudget": "",
+      "endBudget": ""
+    }
+  ],
+  "budgets": [
+    {
+      "id": "b1",
+      "name": {
+        "ja": "合算枠（個人研究費＋学会等研究出張旅費）",
+        "en": "Combined (personal research + conference travel)",
+        "es": "Combinado"
+      },
+      "abbrev": {
+        "ja": "個研",
+        "en": "PR",
+        "es": "PI"
+      }
+    },
+    {
+      "id": "b2",
+      "name": {
+        "ja": "海外研究発表旅費",
+        "en": "Overseas research presentation travel",
+        "es": "Viaje de presentación"
+      },
+      "abbrev": {
+        "ja": "海外",
+        "en": "OV",
+        "es": "EXT"
+      }
+    },
+    {
+      "id": "b3",
+      "name": {
+        "ja": "サバティカル旅費",
+        "en": "Sabbatical travel",
+        "es": "Viaje sabático"
+      },
+      "abbrev": {
+        "ja": "サバ",
+        "en": "SAB",
+        "es": "SAB"
+      }
+    },
+    {
+      "id": "b4",
+      "name": {
+        "ja": "私費",
+        "en": "Personal funds",
+        "es": "Fondos personales"
+      },
+      "abbrev": {
+        "ja": "私費",
+        "en": "PF",
+        "es": "PF"
+      }
+    }
+  ],
+  "collapsed": {},
+  "locSlotVersion": 2
+}
