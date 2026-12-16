@@ -182,12 +182,14 @@ body{font-family:'Noto Sans JP','Outfit',sans-serif;background:var(--bg);color:v
 .half-cell .q-line.q1{left:25%}.half-cell .q-line.q2{left:50%;opacity:.6}.half-cell .q-line.q3{left:75%}
 
 /* Budget markers */
-.loc-budget-marker{position:absolute;font-size:7px;color:rgba(255,255,255,.9);text-shadow:0 1px 1px rgba(0,0,0,.4);pointer-events:auto;cursor:pointer;z-index:4;display:flex;align-items:center;gap:1px;white-space:nowrap;line-height:1}
-.loc-budget-marker.start-marker{left:1px;top:-1px}
-.loc-budget-marker.end-marker{right:1px;top:-1px}
+.loc-budget-marker{position:absolute;font-size:7px;pointer-events:auto;cursor:pointer;z-index:4;display:flex;flex-direction:column;align-items:center;white-space:nowrap;line-height:1}
+.loc-budget-marker .bm-arrow{color:rgba(255,255,255,.85);text-shadow:0 1px 1px rgba(0,0,0,.4);font-size:8px}
+.loc-budget-marker .bm-label{font-size:7px;color:var(--text-m);font-weight:600;margin-top:1px}
+.loc-budget-marker.start-marker{left:1px;bottom:-1px}
+.loc-budget-marker.end-marker{right:1px;bottom:-1px}
 .budget-popup{position:fixed;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-s);padding:8px;box-shadow:var(--shadow);z-index:200;min-width:140px}
 .budget-popup label{display:flex;align-items:center;gap:6px;font-size:11px;padding:3px 0;cursor:pointer}
-.budget-popup input[type=checkbox]{accent-color:var(--accent)}
+.budget-popup input[type=radio]{accent-color:var(--accent)}
 
 /* Add row */
 .add-row{display:grid;min-height:32px;cursor:pointer;transition:background .12s}
@@ -645,11 +647,11 @@ let S={
     {id:'c4',name:{ja:'個人プロジェクト・趣味',en:'Personal Projects',es:'Proyectos personales'},color:'#1a7a6d'},
   ],
   items:[],
-  locItems:[], // {id,name,color,startSlot,endSlot,startBudgets:[],endBudgets:[]} — slots 0-47 (quarter-months)
+  locItems:[], // {id,name,color,startSlot,endSlot,startBudget:'',endBudget:''} — slots 0-47 (quarter-months)
   budgets:[
-    {id:'b1',name:{ja:'航空券',en:'Flights',es:'Vuelos'},abbrev:{ja:'✈',en:'✈',es:'✈'}},
-    {id:'b2',name:{ja:'宿泊',en:'Accommodation',es:'Alojamiento'},abbrev:{ja:'🏨',en:'🏨',es:'🏨'}},
-    {id:'b3',name:{ja:'交通費',en:'Transport',es:'Transporte'},abbrev:{ja:'🚃',en:'🚃',es:'🚃'}},
+    {id:'b1',name:{ja:'合算枠（個人研究費＋学会等研究出張旅費）',en:'Combined (personal research + conference travel)',es:'Combinado'},abbrev:{ja:'個研',en:'PR',es:'PI'}},
+    {id:'b2',name:{ja:'海外研究発表旅費',en:'Overseas research presentation travel',es:'Viaje de presentación'},abbrev:{ja:'海外',en:'OV',es:'EXT'}},
+    {id:'b3',name:{ja:'サバティカル旅費',en:'Sabbatical travel',es:'Viaje sabático'},abbrev:{ja:'サバ',en:'SAB',es:'SAB'}},
   ],
   collapsed:{},
   locSlotVersion:2, // 1=half-month(24), 2=quarter-month(48)
@@ -678,17 +680,19 @@ function load(){
 
 function migrateSlots(){
   if(!S.budgets)S.budgets=[
-    {id:'b1',name:{ja:'航空券',en:'Flights',es:'Vuelos'},abbrev:{ja:'✈',en:'✈',es:'✈'}},
-    {id:'b2',name:{ja:'宿泊',en:'Accommodation',es:'Alojamiento'},abbrev:{ja:'🏨',en:'🏨',es:'🏨'}},
-    {id:'b3',name:{ja:'交通費',en:'Transport',es:'Transporte'},abbrev:{ja:'🚃',en:'🚃',es:'🚃'}},
+    {id:'b1',name:{ja:'合算枠（個人研究費＋学会等研究出張旅費）',en:'Combined (personal research + conference travel)',es:'Combinado'},abbrev:{ja:'個研',en:'PR',es:'PI'}},
+    {id:'b2',name:{ja:'海外研究発表旅費',en:'Overseas research presentation travel',es:'Viaje de presentación'},abbrev:{ja:'海外',en:'OV',es:'EXT'}},
+    {id:'b3',name:{ja:'サバティカル旅費',en:'Sabbatical travel',es:'Viaje sabático'},abbrev:{ja:'サバ',en:'SAB',es:'SAB'}},
   ];
   if(!S.locSlotVersion||S.locSlotVersion<2){
     S.locItems.forEach(loc=>{loc.startSlot*=2;loc.endSlot=loc.endSlot*2+1;});
     S.locSlotVersion=2;
   }
   S.locItems.forEach(loc=>{
-    if(!loc.startBudgets)loc.startBudgets=[];
-    if(!loc.endBudgets)loc.endBudgets=[];
+    if(loc.startBudgets){loc.startBudget=loc.startBudgets[0]||'';delete loc.startBudgets}
+    if(loc.endBudgets){loc.endBudget=loc.endBudgets[0]||'';delete loc.endBudgets}
+    if(!loc.startBudget)loc.startBudget='';
+    if(!loc.endBudget)loc.endBudget='';
   });
 }
 function migrateToMultilang(){
@@ -1078,13 +1082,15 @@ function renderGantt(){
         const inCellOffset=(loc.startSlot%4)*25+'%';
         const lane=locLanes[loc.id]||0;
         const topPx=locBarTop(lane);
-        const sb=(loc.startBudgets||[]).map(bid=>{const b=S.budgets.find(x=>x.id===bid);return b?lt(b.abbrev):''}).filter(Boolean).join('');
-        const eb=(loc.endBudgets||[]).map(bid=>{const b=S.budgets.find(x=>x.id===bid);return b?lt(b.abbrev):''}).filter(Boolean).join('');
+        const sbObj=loc.startBudget?S.budgets.find(x=>x.id===loc.startBudget):null;
+        const ebObj=loc.endBudget?S.budgets.find(x=>x.id===loc.endBudget):null;
+        const sbLabel=sbObj?lt(sbObj.abbrev):'';
+        const ebLabel=ebObj?lt(ebObj.abbrev):'';
         h+=`<div class="loc-bar" data-locid="${loc.id}" style="--loc-color:${loc.color};left:${inCellOffset};width:calc(${spanSlots*25}% - 4px);top:${topPx}px" onmousedown="startLocMove(event,'${loc.id}')" ontouchstart="startLocMove(event,'${loc.id}')">`;
         h+=`<div class="bar-handle left" onmousedown="startLocResize(event,'${loc.id}','left')" ontouchstart="startLocResize(event,'${loc.id}','left')"></div>`;
-        h+=`<span class="loc-budget-marker start-marker" onclick="event.stopPropagation();showBudgetPopup(event,'${loc.id}','start')" title="予算">▲${sb}</span>`;
+        h+=`<span class="loc-budget-marker start-marker" onclick="event.stopPropagation();showBudgetPopup(event,'${loc.id}','start')"><span class="bm-arrow">▲</span><span class="bm-label">${sbLabel}</span></span>`;
         h+=`<span class="loc-bar-text">${esc(lt(loc.name))}</span>`;
-        h+=`<span class="loc-budget-marker end-marker" onclick="event.stopPropagation();showBudgetPopup(event,'${loc.id}','end')" title="予算">▲${eb}</span>`;
+        h+=`<span class="loc-budget-marker end-marker" onclick="event.stopPropagation();showBudgetPopup(event,'${loc.id}','end')"><span class="bm-arrow">▲</span><span class="bm-label">${ebLabel}</span></span>`;
         h+=`<div class="bar-handle right" onmousedown="startLocResize(event,'${loc.id}','right')" ontouchstart="startLocResize(event,'${loc.id}','right')"></div>`;
         h+=`</div>`;
       }
@@ -1226,7 +1232,7 @@ function saveLocItem(){
     const loc=S.locItems.find(l=>l.id===editLocId);
     if(loc){ltSet(loc,'name',nameVal);loc.color=locSelColor;loc.startSlot=ss;loc.endSlot=es;toast(t('tUpdated'))}
   }else{
-    const nl={id:'loc_'+Date.now(),name:{},color:locSelColor,startSlot:ss,endSlot:es,startBudgets:[],endBudgets:[]};
+    const nl={id:'loc_'+Date.now(),name:{},color:locSelColor,startSlot:ss,endSlot:es,startBudget:'',endBudget:''};
     nl.name[lang]=nameVal;
     S.locItems.push(nl);toast(t('tAdded'));
   }
@@ -1989,16 +1995,16 @@ if(S.items.length===0&&S.locItems.length===0){
     {id:'ms_1797400000003',title:{ja:'Helen＠ルツェルン大学',en:'',es:''},catId:'c_1779892300049',startIdx:4,endIdx:4,notes:{ja:'仮。ヴィリニュス滞在中に訪問。特定国派遣が採択されたら、RCLの了承を先に確かめる',en:'',es:''},done:false},
   ];
   S.locItems=[
-    {id:'loc_1',name:{ja:'東京',en:'Tokyo',es:'Tokio'},color:'#2980b9',startSlot:8,endSlot:11,startBudgets:[],endBudgets:[]},
-    {id:'loc_1797400000001',name:{ja:'イスタンブール／トゥルク／タリン',en:'Istanbul / Turku / Tallinn',es:'Estambul / Turku / Tallin'},color:'#8e44ad',startSlot:12,endSlot:15,startBudgets:[],endBudgets:[]},
-    {id:'loc_3',name:{ja:'ビリニュス',en:'Vilnius',es:'Vilna'},color:'#f39c12',startSlot:16,endSlot:31,startBudgets:[],endBudgets:[]},
-    {id:'loc_5',name:{ja:'東京',en:'Tokyo',es:'Tokio'},color:'#2980b9',startSlot:32,endSlot:35,startBudgets:[],endBudgets:[]},
-    {id:'loc_2',name:{ja:'チェンマイ',en:'',es:''},color:'#2c3e50',startSlot:36,endSlot:39,startBudgets:[],endBudgets:[]},
-    {id:'loc_4',name:{ja:'メキシコ',en:'Mexico',es:'México'},color:'#16a085',startSlot:40,endSlot:43,startBudgets:[],endBudgets:[]},
-    {id:'loc_1776690773528',name:{ja:'シェムリアップ／カンポット',en:'',es:''},color:'#d35400',startSlot:44,endSlot:45,startBudgets:[],endBudgets:[]},
-    {id:'loc_1797400000002',name:{ja:'シャルジャ',en:'Sharjah',es:'Sharjah'},color:'#d4880c',startSlot:40,endSlot:43,startBudgets:[],endBudgets:[]},
-    {id:'loc_1776007775859',name:{ja:'ダラット／ダナン／ホイアン',en:'',es:''},color:'#c0392b',startSlot:44,endSlot:47,startBudgets:[],endBudgets:[]},
-    {id:'loc_1776001040889',name:{ja:'東京',en:'Tokyo',es:'Tokio'},color:'#2980b9',startSlot:46,endSlot:47,startBudgets:[],endBudgets:[]},
+    {id:'loc_1',name:{ja:'東京',en:'Tokyo',es:'Tokio'},color:'#2980b9',startSlot:8,endSlot:11,startBudget:'',endBudget:''},
+    {id:'loc_1797400000001',name:{ja:'イスタンブール／トゥルク／タリン',en:'Istanbul / Turku / Tallinn',es:'Estambul / Turku / Tallin'},color:'#8e44ad',startSlot:12,endSlot:15,startBudget:'',endBudget:''},
+    {id:'loc_3',name:{ja:'ビリニュス',en:'Vilnius',es:'Vilna'},color:'#f39c12',startSlot:16,endSlot:31,startBudget:'',endBudget:''},
+    {id:'loc_5',name:{ja:'東京',en:'Tokyo',es:'Tokio'},color:'#2980b9',startSlot:32,endSlot:35,startBudget:'',endBudget:''},
+    {id:'loc_2',name:{ja:'チェンマイ',en:'',es:''},color:'#2c3e50',startSlot:36,endSlot:39,startBudget:'',endBudget:''},
+    {id:'loc_4',name:{ja:'メキシコ',en:'Mexico',es:'México'},color:'#16a085',startSlot:40,endSlot:43,startBudget:'',endBudget:''},
+    {id:'loc_1776690773528',name:{ja:'シェムリアップ／カンポット',en:'',es:''},color:'#d35400',startSlot:44,endSlot:45,startBudget:'',endBudget:''},
+    {id:'loc_1797400000002',name:{ja:'シャルジャ',en:'Sharjah',es:'Sharjah'},color:'#d4880c',startSlot:40,endSlot:43,startBudget:'',endBudget:''},
+    {id:'loc_1776007775859',name:{ja:'ダラット／ダナン／ホイアン',en:'',es:''},color:'#c0392b',startSlot:44,endSlot:47,startBudget:'',endBudget:''},
+    {id:'loc_1776001040889',name:{ja:'東京',en:'Tokyo',es:'Tokio'},color:'#2980b9',startSlot:46,endSlot:47,startBudget:'',endBudget:''},
   ];
 }
 // ===== Budget System =====
@@ -2008,15 +2014,18 @@ function showBudgetPopup(e,locId,side){
   e.preventDefault();e.stopPropagation();
   closeBudgetPopup();
   const loc=S.locItems.find(l=>l.id===locId);if(!loc)return;
-  const arr=side==='start'?(loc.startBudgets||[]):(loc.endBudgets||[]);
+  const current=side==='start'?(loc.startBudget||''):(loc.endBudget||'');
   const popup=document.createElement('div');
   popup.className='budget-popup';
-  popup.innerHTML=S.budgets.map(b=>{
-    const checked=arr.includes(b.id)?'checked':'';
-    return `<label><input type="checkbox" ${checked} onchange="toggleLocBudget('${locId}','${side}','${b.id}',this.checked)">${lt(b.abbrev)} ${esc(lt(b.name))}</label>`;
+  popup.onclick=ev=>ev.stopPropagation();
+  let html=`<label><input type="radio" name="bp" value="" ${!current?'checked':''} onchange="setLocBudget('${locId}','${side}','')"><span style="color:var(--text-l)">なし</span></label>`;
+  html+=S.budgets.map(b=>{
+    const sel=current===b.id?'checked':'';
+    return `<label><input type="radio" name="bp" value="${b.id}" ${sel} onchange="setLocBudget('${locId}','${side}','${b.id}')">${esc(lt(b.abbrev))} ${esc(lt(b.name))}</label>`;
   }).join('');
+  popup.innerHTML=html;
   document.body.appendChild(popup);
-  const rect=e.target.getBoundingClientRect();
+  const rect=e.target.closest('.loc-budget-marker').getBoundingClientRect();
   popup.style.left=Math.min(rect.left,window.innerWidth-popup.offsetWidth-8)+'px';
   popup.style.top=(rect.bottom+4)+'px';
   budgetPopupEl=popup;
@@ -2025,13 +2034,11 @@ function showBudgetPopup(e,locId,side){
 function closeBudgetPopup(){
   if(budgetPopupEl){budgetPopupEl.remove();budgetPopupEl=null}
 }
-function toggleLocBudget(locId,side,budgetId,checked){
+function setLocBudget(locId,side,budgetId){
   const loc=S.locItems.find(l=>l.id===locId);if(!loc)return;
-  const key=side==='start'?'startBudgets':'endBudgets';
-  if(!loc[key])loc[key]=[];
-  if(checked){if(!loc[key].includes(budgetId))loc[key].push(budgetId)}
-  else{loc[key]=loc[key].filter(id=>id!==budgetId)}
-  save();render();
+  if(side==='start') loc.startBudget=budgetId;
+  else loc.endBudget=budgetId;
+  save();render();closeBudgetPopup();
 }
 
 // Budget management modal
