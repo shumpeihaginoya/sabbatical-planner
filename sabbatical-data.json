@@ -530,6 +530,7 @@
       "endBudget": ""
     }
   ],
+  "collapsed": {},
   "budgets": [
     {
       "id": "b1",
@@ -584,6 +585,5 @@
       }
     }
   ],
-  "collapsed": {},
   "locSlotVersion": 2
 }
