@@ -5,25 +5,25 @@
     {
       "id": "c1",
       "name": {
-        "ja": "ç ç©¶",
+        "ja": "Ã§Â ÂÃ§Â©Â¶",
         "en": "Research",
-        "es": "InvestigaciÃ³n"
+        "es": "InvestigaciÃÂ³n"
       },
       "color": "#3c5a9a"
     },
     {
       "id": "c2",
       "name": {
-        "ja": "ãããã¯ã¼ã­ã³ã°",
+        "ja": "Ã£ÂÂÃ£ÂÂÃ£ÂÂÃ£ÂÂ¯Ã£ÂÂ¼Ã£ÂÂ­Ã£ÂÂ³Ã£ÂÂ°",
         "en": "Networking",
-        "es": "Redes acadÃ©micas"
+        "es": "Redes acadÃÂ©micas"
       },
       "color": "#b8590c"
     },
     {
       "id": "c3",
       "name": {
-        "ja": "ã¹ã­ã«ç¿å¾",
+        "ja": "Ã£ÂÂ¹Ã£ÂÂ­Ã£ÂÂ«Ã§Â¿ÂÃ¥Â¾Â",
         "en": "Skill Development",
         "es": "Desarrollo de habilidades"
       },
@@ -32,9 +32,9 @@
     {
       "id": "c4",
       "name": {
-        "ja": "çæ´»ã»æç¶ã",
+        "ja": "Ã§ÂÂÃ¦Â´Â»Ã£ÂÂ»Ã¦ÂÂÃ§Â¶ÂÃ£ÂÂ",
         "en": "Admin & Life",
-        "es": "TrÃ¡mites y vida"
+        "es": "TrÃÂ¡mites y vida"
       },
       "color": "#1a7a6d"
     }
@@ -43,49 +43,49 @@
     {
       "id": "ms_1",
       "title": {
-        "ja": "åå¥åã¨ã®ç ç©¶è¨ç»ç­å®",
+        "ja": "Ã¥ÂÂÃ¥ÂÂ¥Ã¥ÂÂÃ£ÂÂ¨Ã£ÂÂ®Ã§Â ÂÃ§Â©Â¶Ã¨Â¨ÂÃ§ÂÂ»Ã§Â­ÂÃ¥Â®Â",
         "en": "Develop research plan with host",
-        "es": "Elaborar plan de investigaciÃ³n con anfitriÃ³n"
+        "es": "Elaborar plan de investigaciÃÂ³n con anfitriÃÂ³n"
       },
       "catId": "c1",
       "startIdx": 0,
       "endIdx": 1,
       "notes": {
-        "ja": "å±åç ç©¶ãã¼ãã®ç¢ºå®",
+        "ja": "Ã¥ÂÂ±Ã¥ÂÂÃ§Â ÂÃ§Â©Â¶Ã£ÂÂÃ£ÂÂ¼Ã£ÂÂÃ£ÂÂ®Ã§Â¢ÂºÃ¥Â®Â",
         "en": "Finalize collaboration themes",
-        "es": "Definir temas de colaboraciÃ³n"
+        "es": "Definir temas de colaboraciÃÂ³n"
       },
       "done": false
     },
     {
       "id": "ms_2",
       "title": {
-        "ja": "è«æA å·ç­ã»æç¨¿",
+        "ja": "Ã¨Â«ÂÃ¦ÂÂA Ã¥ÂÂ·Ã§Â­ÂÃ£ÂÂ»Ã¦ÂÂÃ§Â¨Â¿",
         "en": "Write & submit Paper A",
-        "es": "Redactar y enviar ArtÃ­culo A"
+        "es": "Redactar y enviar ArtÃÂ­culo A"
       },
       "catId": "c1",
       "startIdx": 1,
       "endIdx": 4,
       "notes": {
-        "ja": "åå¥åã®å±èèã¨ã¬ãã¥ã¼",
+        "ja": "Ã¥ÂÂÃ¥ÂÂ¥Ã¥ÂÂÃ£ÂÂ®Ã¥ÂÂ±Ã¨ÂÂÃ¨ÂÂÃ£ÂÂ¨Ã£ÂÂ¬Ã£ÂÂÃ£ÂÂ¥Ã£ÂÂ¼",
         "en": "Review with host co-authors",
-        "es": "RevisiÃ³n con coautores anfitriones"
+        "es": "RevisiÃÂ³n con coautores anfitriones"
       },
       "done": false
     },
     {
       "id": "ms_3",
       "title": {
-        "ja": "å«çå¯©æ»ç³è«ï¼UKï¼",
+        "ja": "Ã¥ÂÂ«Ã§ÂÂÃ¥Â¯Â©Ã¦ÂÂ»Ã§ÂÂ³Ã¨Â«ÂÃ¯Â¼ÂUKÃ¯Â¼Â",
         "en": "Ethics application (UK)",
-        "es": "Solicitud de Ã©tica (UK)"
+        "es": "Solicitud de ÃÂ©tica (UK)"
       },
       "catId": "c1",
       "startIdx": 1,
       "endIdx": 2,
       "notes": {
-        "ja": "åå¥åå¤§å­¦ã®IRB",
+        "ja": "Ã¥ÂÂÃ¥ÂÂ¥Ã¥ÂÂÃ¥Â¤Â§Ã¥Â­Â¦Ã£ÂÂ®IRB",
         "en": "Host university IRB",
         "es": "IRB de la universidad anfitriona"
       },
@@ -94,7 +94,7 @@
     {
       "id": "ms_4",
       "title": {
-        "ja": "å®é¨ãã¼ã¿åé",
+        "ja": "Ã¥Â®ÂÃ©Â¨ÂÃ£ÂÂÃ£ÂÂ¼Ã£ÂÂ¿Ã¥ÂÂÃ©ÂÂ",
         "en": "Collect experimental data",
         "es": "Recopilar datos experimentales"
       },
@@ -102,50 +102,50 @@
       "startIdx": 3,
       "endIdx": 7,
       "notes": {
-        "ja": "åå¥åã®å®é¨å®¤ä½¿ç¨",
+        "ja": "Ã¥ÂÂÃ¥ÂÂ¥Ã¥ÂÂÃ£ÂÂ®Ã¥Â®ÂÃ©Â¨ÂÃ¥Â®Â¤Ã¤Â½Â¿Ã§ÂÂ¨",
         "en": "Using host lab facilities",
-        "es": "Uso de laboratorio del anfitriÃ³n"
+        "es": "Uso de laboratorio del anfitriÃÂ³n"
       },
       "done": false
     },
     {
       "id": "ms_5",
       "title": {
-        "ja": "ãã¼ã¿åæã»è«æBå·ç­",
+        "ja": "Ã£ÂÂÃ£ÂÂ¼Ã£ÂÂ¿Ã¥ÂÂÃ¦ÂÂÃ£ÂÂ»Ã¨Â«ÂÃ¦ÂÂBÃ¥ÂÂ·Ã§Â­Â",
         "en": "Data analysis & write Paper B",
-        "es": "AnÃ¡lisis de datos y redactar ArtÃ­culo B"
+        "es": "AnÃÂ¡lisis de datos y redactar ArtÃÂ­culo B"
       },
       "catId": "c1",
       "startIdx": 7,
       "endIdx": 10,
       "notes": {
-        "ja": "æ°ãã¼ã¿ã«åºã¥ãè«æ",
+        "ja": "Ã¦ÂÂ°Ã£ÂÂÃ£ÂÂ¼Ã£ÂÂ¿Ã£ÂÂ«Ã¥ÂÂºÃ£ÂÂ¥Ã£ÂÂÃ¨Â«ÂÃ¦ÂÂ",
         "en": "Paper based on new data",
-        "es": "ArtÃ­culo basado en nuevos datos"
+        "es": "ArtÃÂ­culo basado en nuevos datos"
       },
       "done": false
     },
     {
       "id": "ms_6",
       "title": {
-        "ja": "åå¥åã®ç ç©¶ã»ããã¼ã§çºè¡¨",
+        "ja": "Ã¥ÂÂÃ¥ÂÂ¥Ã¥ÂÂÃ£ÂÂ®Ã§Â ÂÃ§Â©Â¶Ã£ÂÂ»Ã£ÂÂÃ£ÂÂÃ£ÂÂ¼Ã£ÂÂ§Ã§ÂÂºÃ¨Â¡Â¨",
         "en": "Present at host seminar series",
-        "es": "Presentar en seminarios del anfitriÃ³n"
+        "es": "Presentar en seminarios del anfitriÃÂ³n"
       },
       "catId": "c2",
       "startIdx": 2,
       "endIdx": 2,
       "notes": {
-        "ja": "ç ç©¶ç´¹ä»ãã¬ã¼ã³",
+        "ja": "Ã§Â ÂÃ§Â©Â¶Ã§Â´Â¹Ã¤Â»ÂÃ£ÂÂÃ£ÂÂ¬Ã£ÂÂ¼Ã£ÂÂ³",
         "en": "Research introduction talk",
-        "es": "Charla de introducciÃ³n"
+        "es": "Charla de introducciÃÂ³n"
       },
       "done": false
     },
     {
       "id": "ms_7",
       "title": {
-        "ja": "å½éå­¦ä¼åå ã»çºè¡¨",
+        "ja": "Ã¥ÂÂ½Ã©ÂÂÃ¥Â­Â¦Ã¤Â¼ÂÃ¥ÂÂÃ¥ÂÂ Ã£ÂÂ»Ã§ÂÂºÃ¨Â¡Â¨",
         "en": "Attend international conference",
         "es": "Asistir a conferencia internacional"
       },
@@ -153,7 +153,7 @@
       "startIdx": 5,
       "endIdx": 5,
       "notes": {
-        "ja": "BPS Annual Conferenceç­",
+        "ja": "BPS Annual ConferenceÃ§Â­Â",
         "en": "e.g. BPS Annual Conference",
         "es": "Ej. BPS Annual Conference"
       },
@@ -162,7 +162,7 @@
     {
       "id": "ms_8",
       "title": {
-        "ja": "ä»å¤§å­¦è¨ªåã»å±åç ç©¶æåã",
+        "ja": "Ã¤Â»ÂÃ¥Â¤Â§Ã¥Â­Â¦Ã¨Â¨ÂªÃ¥ÂÂÃ£ÂÂ»Ã¥ÂÂ±Ã¥ÂÂÃ§Â ÂÃ§Â©Â¶Ã¦ÂÂÃ¥ÂÂÃ£ÂÂ",
         "en": "Visit other universities",
         "es": "Visitar otras universidades"
       },
@@ -170,7 +170,7 @@
       "startIdx": 4,
       "endIdx": 8,
       "notes": {
-        "ja": "Oxford, Cambridge, Edinburghç­",
+        "ja": "Oxford, Cambridge, EdinburghÃ§Â­Â",
         "en": "Oxford, Cambridge, Edinburgh etc.",
         "es": "Oxford, Cambridge, Edinburgh etc."
       },
@@ -179,15 +179,15 @@
     {
       "id": "ms_9",
       "title": {
-        "ja": "çµ±è¨ææ³ã®ç¿å¾",
+        "ja": "Ã§ÂµÂ±Ã¨Â¨ÂÃ¦ÂÂÃ¦Â³ÂÃ£ÂÂ®Ã§Â¿ÂÃ¥Â¾Â",
         "en": "Learn new statistical methods",
-        "es": "Aprender nuevos mÃ©todos estadÃ­sticos"
+        "es": "Aprender nuevos mÃÂ©todos estadÃÂ­sticos"
       },
       "catId": "c3",
       "startIdx": 0,
       "endIdx": 5,
       "notes": {
-        "ja": "ãã¤ãºæ¨å®ã»SEMç­",
+        "ja": "Ã£ÂÂÃ£ÂÂ¤Ã£ÂÂºÃ¦ÂÂ¨Ã¥Â®ÂÃ£ÂÂ»SEMÃ§Â­Â",
         "en": "Bayesian inference, SEM etc.",
         "es": "Inferencia bayesiana, SEM etc."
       },
@@ -196,32 +196,32 @@
     {
       "id": "ms_10",
       "title": {
-        "ja": "è±èªè«æã©ã¤ãã£ã³ã°ç ä¿®",
+        "ja": "Ã¨ÂÂ±Ã¨ÂªÂÃ¨Â«ÂÃ¦ÂÂÃ£ÂÂ©Ã£ÂÂ¤Ã£ÂÂÃ£ÂÂ£Ã£ÂÂ³Ã£ÂÂ°Ã§Â ÂÃ¤Â¿Â®",
         "en": "Academic writing course",
-        "es": "Curso de redacciÃ³n acadÃ©mica"
+        "es": "Curso de redacciÃÂ³n acadÃÂ©mica"
       },
       "catId": "c3",
       "startIdx": 1,
       "endIdx": 3,
       "notes": {
-        "ja": "å¤§å­¦ã®ã¢ã«ãããã¯ã¹ã­ã«ã»ã³ã¿ã¼",
+        "ja": "Ã¥Â¤Â§Ã¥Â­Â¦Ã£ÂÂ®Ã£ÂÂ¢Ã£ÂÂ«Ã£ÂÂÃ£ÂÂÃ£ÂÂÃ£ÂÂ¯Ã£ÂÂ¹Ã£ÂÂ­Ã£ÂÂ«Ã£ÂÂ»Ã£ÂÂ³Ã£ÂÂ¿Ã£ÂÂ¼",
         "en": "University academic skills centre",
-        "es": "Centro de habilidades acadÃ©micas"
+        "es": "Centro de habilidades acadÃÂ©micas"
       },
       "done": false
     },
     {
       "id": "ms_11",
       "title": {
-        "ja": "æ¸¡èªæºåã»VISAæç¶ã",
+        "ja": "Ã¦Â¸Â¡Ã¨ÂÂªÃ¦ÂºÂÃ¥ÂÂÃ£ÂÂ»VISAÃ¦ÂÂÃ§Â¶ÂÃ£ÂÂ",
         "en": "Travel prep & visa",
-        "es": "PreparaciÃ³n de viaje y visa"
+        "es": "PreparaciÃÂ³n de viaje y visa"
       },
       "catId": "c4",
       "startIdx": 0,
       "endIdx": 0,
       "notes": {
-        "ja": "å¨çå±ã»ä¿éºã»ä½å±æé",
+        "ja": "Ã¥ÂÂ¨Ã§ÂÂÃ¥Â±ÂÃ£ÂÂ»Ã¤Â¿ÂÃ©ÂÂºÃ£ÂÂ»Ã¤Â½ÂÃ¥Â±ÂÃ¦ÂÂÃ©ÂÂ",
         "en": "Registration, insurance, housing",
         "es": "Registro, seguro, alojamiento"
       },
@@ -230,17 +230,17 @@
     {
       "id": "ms_12",
       "title": {
-        "ja": "å¸°å½æºåã»å¼è¶ã",
+        "ja": "Ã¥Â¸Â°Ã¥ÂÂ½Ã¦ÂºÂÃ¥ÂÂÃ£ÂÂ»Ã¥Â¼ÂÃ¨Â¶ÂÃ£ÂÂ",
         "en": "Return preparation",
-        "es": "PreparaciÃ³n de regreso"
+        "es": "PreparaciÃÂ³n de regreso"
       },
       "catId": "c4",
       "startIdx": 10,
       "endIdx": 10,
       "notes": {
-        "ja": "éå»æç¶ãã»è·ç©çºé",
+        "ja": "Ã©ÂÂÃ¥ÂÂ»Ã¦ÂÂÃ§Â¶ÂÃ£ÂÂÃ£ÂÂ»Ã¨ÂÂ·Ã§ÂÂ©Ã§ÂÂºÃ©ÂÂ",
         "en": "Move out, ship belongings",
-        "es": "Mudanza, envÃ­o de pertenencias"
+        "es": "Mudanza, envÃÂ­o de pertenencias"
       },
       "done": false
     }
@@ -249,7 +249,7 @@
     {
       "id": "loc_1",
       "name": {
-        "ja": "ã­ã³ãã³",
+        "ja": "Ã£ÂÂ­Ã£ÂÂ³Ã£ÂÂÃ£ÂÂ³",
         "en": "London",
         "es": "Londres"
       },
@@ -260,7 +260,7 @@
     {
       "id": "loc_2",
       "name": {
-        "ja": "å¸°å½",
+        "ja": "Ã¥Â¸Â°Ã¥ÂÂ½",
         "en": "Home",
         "es": "Regreso"
       },
