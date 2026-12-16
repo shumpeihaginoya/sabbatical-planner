@@ -3,15 +3,6 @@
   "startMonth": 4,
   "categories": [
     {
-      "id": "c1",
-      "name": {
-        "ja": "研究",
-        "en": "Research",
-        "es": "Investigación"
-      },
-      "color": "#3c5a9a"
-    },
-    {
       "id": "c2",
       "name": {
         "ja": "海外滞在・訪問",
@@ -19,6 +10,24 @@
         "es": "Viajes y Visitas"
       },
       "color": "#b8590c"
+    },
+    {
+      "id": "c_1779892300049",
+      "name": {
+        "ja": "打ち合わせ",
+        "en": "",
+        "es": ""
+      },
+      "color": "#b8590c"
+    },
+    {
+      "id": "c1",
+      "name": {
+        "ja": "研究",
+        "en": "Research",
+        "es": "Investigación"
+      },
+      "color": "#3c5a9a"
     },
     {
       "id": "c3",
@@ -39,13 +48,13 @@
       "color": "#1a7a6d"
     },
     {
-      "id": "c_1779892300049",
+      "id": "c_1797430000000",
       "name": {
-        "ja": "打ち合わせ",
-        "en": "",
-        "es": ""
+        "ja": "生活・家のこと",
+        "en": "Home & Life",
+        "es": "Casa y vida diaria"
       },
-      "color": "#b8590c"
+      "color": "#8b6914"
     }
   ],
   "items": [
@@ -94,9 +103,9 @@
       "startIdx": 7,
       "endIdx": 7,
       "notes": {
-        "ja": "11月初め。このため10月末に帰国",
-        "en": "",
-        "es": ""
+        "ja": "11/5（金）か11/12（金）、東京駅横のカンファレンスセンター。このため10月末に帰国",
+        "en": "Fri Nov 5 or Fri Nov 12, at the conference center next to Tokyo Station. Return at the end of October for this",
+        "es": "Viernes 5 o viernes 12 de noviembre, en el centro de conferencias junto a la estación de Tokio. Por eso, regreso a finales de octubre"
       },
       "done": false
     },
@@ -210,12 +219,12 @@
         "es": ""
       },
       "catId": "c_1779892300049",
-      "startIdx": 2,
-      "endIdx": 2,
+      "startIdx": 3,
+      "endIdx": 3,
       "notes": {
-        "ja": "成人証人アバター？／6月下旬に訪問（Kristjanは7/15まで）",
-        "en": "",
-        "es": ""
+        "ja": "成人証人アバター？／7/8〜15にタリン訪問（Kristjanの空き期間）",
+        "en": "Adult witness avatars? / Visit Tallinn Jul 8–15 (Kristjan is free then)",
+        "es": "¿Avatares de testigos adultos? / Visita a Tallin del 8 al 15 de julio (Kristjan está libre)"
       },
       "done": false
     },
@@ -227,12 +236,12 @@
         "es": ""
       },
       "catId": "c_1779892300049",
-      "startIdx": 2,
-      "endIdx": 2,
+      "startIdx": 3,
+      "endIdx": 3,
       "notes": {
-        "ja": "トゥルク訪問に合わせる（要調整）",
-        "en": "",
-        "es": ""
+        "ja": "7/15ごろから2週間、トゥルクに滞在（タリンから直行）",
+        "en": "Two weeks in Turku from around Jul 15 (straight from Tallinn)",
+        "es": "Dos semanas en Turku desde el 15 de julio aprox. (directo desde Tallin)"
       },
       "done": false
     },
@@ -244,12 +253,12 @@
         "es": ""
       },
       "catId": "c_1779892300049",
-      "startIdx": 2,
-      "endIdx": 2,
+      "startIdx": 3,
+      "endIdx": 3,
       "notes": {
-        "ja": "トゥルクの予定（Pekkaは6月からフィンランド）",
-        "en": "",
-        "es": ""
+        "ja": "トゥルク滞在中に（7/15ごろから2週間。Pekkaは6月からフィンランド）",
+        "en": "During the Turku stay (two weeks from around Jul 15; Pekka is in Finland from June)",
+        "es": "Durante la estancia en Turku (dos semanas desde el 15 de julio aprox.; Pekka está en Finlandia desde junio)"
       },
       "done": false
     },
@@ -281,89 +290,75 @@
       "startIdx": 4,
       "endIdx": 4,
       "notes": {
-        "ja": "仮。ヴィリニュス滞在中に訪問。特定国派遣が採択されたら、RCLの了承を先に確かめる",
-        "en": "",
-        "es": ""
+        "ja": "仮。ヴィリニュス滞在中に訪問し、フライブルク（Yikang）と同じ旅にする。特定国派遣が採択されたら、RCLの了承を先に確かめる（タリン・フライブルクとまとめて）",
+        "en": "Tentative. Visit during the Vilnius stay, on the same trip as Freiburg (Yikang). If the JSPS dispatch is approved, get RCL’s consent first (together with Tallinn and Freiburg)",
+        "es": "Provisional. Visitar durante la estancia en Vilna, en el mismo viaje que Friburgo (Yikang). Si se aprueba el envío de la JSPS, obtener antes el visto bueno del RCL (junto con Tallin y Friburgo)"
       },
+      "done": false
+    },
+    {
+      "id": "ms_1797430000001",
+      "title": {
+        "ja": "Yikang＠MPI-CSL（フライブルク）",
+        "en": "Yikang @ MPI-CSL (Freiburg)",
+        "es": "Yikang @ MPI-CSL (Friburgo)"
+      },
+      "notes": {
+        "ja": "ルツェルンと同じ旅で（バーゼル経由の列車で2時間ほど）。MPI-CSLでの発表を打診されている。日程が決まったら連絡（8月で聞き手が集まるかも確認）",
+        "en": "Same trip as Lucerne (about 2 h by train via Basel). Invited to give a talk at MPI-CSL. Tell Yikang once the dates are set (check whether August works for an audience)",
+        "es": "En el mismo viaje que Lucerna (unas 2 h en tren vía Basilea). Invitación a dar una charla en el MPI-CSL. Avisar a Yikang cuando haya fechas (confirmar si agosto conviene para el público)"
+      },
+      "catId": "c_1779892300049",
+      "startIdx": 4,
+      "endIdx": 4,
+      "done": false
+    },
+    {
+      "id": "ms_1797430000002",
+      "title": {
+        "ja": "排水管掃除（在宅が必要）",
+        "en": "Drain pipe cleaning (must be home)",
+        "es": "Limpieza de tuberías (hay que estar en casa)"
+      },
+      "notes": {
+        "ja": "11月中旬〜下旬。日程が決まったら書き込む",
+        "en": "Mid-to-late November; add the date once it is fixed",
+        "es": "De mediados a finales de noviembre; anotar la fecha cuando se fije"
+      },
+      "catId": "c_1797430000000",
+      "startIdx": 7,
+      "endIdx": 7,
+      "done": false
+    },
+    {
+      "id": "ms_1797430000003",
+      "title": {
+        "ja": "車のエンジンオイル交換",
+        "en": "Car engine oil change",
+        "es": "Cambio de aceite del coche"
+      },
+      "notes": {
+        "ja": "目安は11月末〜12月初め。12月前半の出発前、11月末に済ませる",
+        "en": "Due around late Nov–early Dec; do it at the end of November, before leaving in early December",
+        "es": "Toca entre finales de noviembre y principios de diciembre; hacerlo a finales de noviembre, antes de salir a principios de diciembre"
+      },
+      "catId": "c_1797430000000",
+      "startIdx": 7,
+      "endIdx": 7,
       "done": false
     }
   ],
   "locItems": [
     {
-      "id": "loc_1",
+      "id": "loc_1797500000001",
       "name": {
-        "ja": "東京",
-        "en": "Tokyo",
-        "es": "Tokio"
-      },
-      "color": "#2980b9",
-      "startSlot": 8,
-      "endSlot": 11,
-      "startBudget": "",
-      "endBudget": ""
-    },
-    {
-      "id": "loc_1797400000001",
-      "name": {
-        "ja": "イスタンブール／トゥルク／タリン",
-        "en": "Istanbul / Turku / Tallinn",
-        "es": "Estambul / Turku / Tallin"
-      },
-      "color": "#8e44ad",
-      "startSlot": 12,
-      "endSlot": 15,
-      "startBudget": "b2",
-      "endBudget": "b1"
-    },
-    {
-      "id": "loc_3",
-      "name": {
-        "ja": "ビリニュス",
-        "en": "Vilnius",
-        "es": "Vilna"
-      },
-      "color": "#f39c12",
-      "startSlot": 16,
-      "endSlot": 31,
-      "startBudget": "b3",
-      "endBudget": "b3"
-    },
-    {
-      "id": "loc_5",
-      "name": {
-        "ja": "東京",
-        "en": "Tokyo",
-        "es": "Tokio"
-      },
-      "color": "#2980b9",
-      "startSlot": 32,
-      "endSlot": 35,
-      "startBudget": "",
-      "endBudget": ""
-    },
-    {
-      "id": "loc_2",
-      "name": {
-        "ja": "チェンマイ",
-        "en": "",
-        "es": ""
+        "ja": "ラオス／タイ",
+        "en": "Laos / Thailand",
+        "es": "Laos / Tailandia"
       },
       "color": "#2c3e50",
-      "startSlot": 36,
-      "endSlot": 39,
-      "startBudget": "b4",
-      "endBudget": "b4"
-    },
-    {
-      "id": "loc_4",
-      "name": {
-        "ja": "メキシコ",
-        "en": "Mexico",
-        "es": "México"
-      },
-      "color": "#16a085",
-      "startSlot": 36,
-      "endSlot": 39,
+      "startSlot": 0,
+      "endSlot": 1,
       "startBudget": "b4",
       "endBudget": "b4"
     },
@@ -375,7 +370,135 @@
         "es": ""
       },
       "color": "#d35400",
-      "startSlot": 44,
+      "startSlot": 2,
+      "endSlot": 3,
+      "startBudget": "b4",
+      "endBudget": "b4"
+    },
+    {
+      "id": "loc_1776007775859",
+      "name": {
+        "ja": "ダラット／ダナン／ホイアン",
+        "en": "",
+        "es": ""
+      },
+      "color": "#c0392b",
+      "startSlot": 4,
+      "endSlot": 7,
+      "startBudget": "b4",
+      "endBudget": "b4"
+    },
+    {
+      "id": "loc_1",
+      "name": {
+        "ja": "東京",
+        "en": "Tokyo",
+        "es": "Tokio"
+      },
+      "color": "#2980b9",
+      "startSlot": 8,
+      "endSlot": 9,
+      "startBudget": "",
+      "endBudget": ""
+    },
+    {
+      "id": "loc_1797400000001",
+      "name": {
+        "ja": "イスタンブール",
+        "en": "Istanbul",
+        "es": "Estambul"
+      },
+      "color": "#8e44ad",
+      "startSlot": 10,
+      "endSlot": 10,
+      "startBudget": "b2",
+      "endBudget": ""
+    },
+    {
+      "id": "loc_1797500000004",
+      "name": {
+        "ja": "ビリニュス",
+        "en": "Vilnius",
+        "es": "Vilna"
+      },
+      "color": "#f39c12",
+      "startSlot": 11,
+      "endSlot": 12,
+      "startBudget": "b3",
+      "endBudget": ""
+    },
+    {
+      "id": "loc_1797500000002",
+      "name": {
+        "ja": "タリン",
+        "en": "Tallinn",
+        "es": "Tallin"
+      },
+      "color": "#8e44ad",
+      "startSlot": 13,
+      "endSlot": 13,
+      "startBudget": "",
+      "endBudget": ""
+    },
+    {
+      "id": "loc_1797500000003",
+      "name": {
+        "ja": "トゥルク",
+        "en": "Turku",
+        "es": "Turku"
+      },
+      "color": "#27ae60",
+      "startSlot": 14,
+      "endSlot": 15,
+      "startBudget": "",
+      "endBudget": "b1"
+    },
+    {
+      "id": "loc_3",
+      "name": {
+        "ja": "ビリニュス",
+        "en": "Vilnius",
+        "es": "Vilna"
+      },
+      "color": "#f39c12",
+      "startSlot": 16,
+      "endSlot": 27,
+      "startBudget": "",
+      "endBudget": "b3"
+    },
+    {
+      "id": "loc_1797433818392",
+      "name": {
+        "ja": "クライペダ"
+      },
+      "color": "#f39c12",
+      "startSlot": 20,
+      "endSlot": 23,
+      "startBudget": "",
+      "endBudget": ""
+    },
+    {
+      "id": "loc_5",
+      "name": {
+        "ja": "東京",
+        "en": "Tokyo",
+        "es": "Tokio"
+      },
+      "color": "#2980b9",
+      "startSlot": 28,
+      "endSlot": 32,
+      "startBudget": "",
+      "endBudget": ""
+    },
+    {
+      "id": "loc_4",
+      "name": {
+        "ja": "メキシコ",
+        "en": "Mexico",
+        "es": "México"
+      },
+      "color": "#16a085",
+      "startSlot": 33,
       "endSlot": 45,
       "startBudget": "b4",
       "endBudget": "b4"
@@ -392,19 +515,6 @@
       "endSlot": 43,
       "startBudget": "b1",
       "endBudget": "b1"
-    },
-    {
-      "id": "loc_1776007775859",
-      "name": {
-        "ja": "ダラット／ダナン／ホイアン",
-        "en": "",
-        "es": ""
-      },
-      "color": "#c0392b",
-      "startSlot": 44,
-      "endSlot": 47,
-      "startBudget": "b4",
-      "endBudget": "b4"
     },
     {
       "id": "loc_1776001040889",
