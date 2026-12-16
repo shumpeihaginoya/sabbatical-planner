@@ -687,7 +687,7 @@ async function connectGitHub(){
     if(res.status===200){
       const data=await res.json();
       ghSha=data.sha;
-      const content=JSON.parse(atob(data.content.replace(/\n/g,'')));
+      const content=JSON.parse(decodeURIComponent(escape(atob(data.content.replace(/\n/g,'')))));
       if(content.categories){
         S={...S,...content};
         if(!S.locItems) S.locItems=[];
@@ -757,7 +757,7 @@ async function ghLoad(){
     if(!res.ok)return;
     const data=await res.json();
     ghSha=data.sha;
-    const content=JSON.parse(atob(data.content.replace(/\n/g,'')));
+    const content=JSON.parse(decodeURIComponent(escape(atob(data.content.replace(/\n/g,'')))));
     const newStr=JSON.stringify(content);
     if(newStr===ghLastContent)return; // No change
     if(content.categories){
