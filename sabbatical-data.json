@@ -383,8 +383,8 @@
         "es": ""
       },
       "color": "#c0392b",
-      "startSlot": 4,
-      "endSlot": 7,
+      "startSlot": 0,
+      "endSlot": 3,
       "startBudget": "b4",
       "endBudget": "b4"
     },
