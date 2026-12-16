@@ -378,12 +378,12 @@
     {
       "id": "loc_1776007775859",
       "name": {
-        "ja": "ダラット／ダナン／ホイアン",
+        "ja": "ダナン／ホイアン／ダラット",
         "en": "",
         "es": ""
       },
       "color": "#c0392b",
-      "startSlot": 4,
+      "startSlot": 0,
       "endSlot": 7,
       "startBudget": "b4",
       "endBudget": "b4"
