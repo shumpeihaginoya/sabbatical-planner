@@ -161,23 +161,6 @@
       "done": false
     },
     {
-      "id": "ms_1797400000007",
-      "title": {
-        "ja": "シャルジャ（AUS・Pekka）訪問",
-        "en": "",
-        "es": ""
-      },
-      "catId": "c2",
-      "startIdx": 10,
-      "endIdx": 10,
-      "notes": {
-        "ja": "2月前半（2週間ほど）。2028年のラマダン（1月下旬〜2月下旬の見込み）の時期",
-        "en": "",
-        "es": ""
-      },
-      "done": false
-    },
-    {
       "id": "ms_5",
       "title": {
         "ja": "ベイズ統計の習得",
@@ -236,12 +219,12 @@
         "es": ""
       },
       "catId": "c_1779892300049",
-      "startIdx": 2,
-      "endIdx": 2,
+      "startIdx": 3,
+      "endIdx": 3,
       "notes": {
-        "ja": "6/21〜24にトゥルクで（要調整。6/25（金）から夏至祭の連休）",
-        "en": "In Turku, Jun 21–24 (to be confirmed; Midsummer holiday from Fri Jun 25)",
-        "es": "En Turku, del 21 al 24 de junio (por confirmar; fiesta de San Juan desde el viernes 25)"
+        "ja": "7/15ごろから2週間、トゥルクに滞在（タリンから直行）",
+        "en": "Two weeks in Turku from around Jul 15 (straight from Tallinn)",
+        "es": "Dos semanas en Turku desde el 15 de julio aprox. (directo desde Tallin)"
       },
       "done": false
     },
@@ -253,12 +236,12 @@
         "es": ""
       },
       "catId": "c_1779892300049",
-      "startIdx": 2,
-      "endIdx": 2,
+      "startIdx": 3,
+      "endIdx": 3,
       "notes": {
-        "ja": "6/21〜24にトゥルクで（要調整。Pekkaは6月からフィンランド）",
-        "en": "In Turku, Jun 21–24 (to be confirmed; Pekka is in Finland from June)",
-        "es": "En Turku, del 21 al 24 de junio (por confirmar; Pekka está en Finlandia desde junio)"
+        "ja": "トゥルク滞在中に（7/15ごろから2週間。Pekkaは6月からフィンランド）",
+        "en": "During the Turku stay (two weeks from around Jul 15; Pekka is in Finland from June)",
+        "es": "Durante la estancia en Turku (dos semanas desde el 15 de julio aprox.; Pekka está en Finlandia desde junio)"
       },
       "done": false
     },
@@ -350,6 +333,39 @@
   ],
   "locItems": [
     {
+      "id": "loc_1797500000001",
+      "name": {
+        "ja": "ラオス／タイ",
+        "en": "Laos / Thailand",
+        "es": "Laos / Tailandia"
+      },
+      "color": "#2c3e50",
+      "startSlot": 0,
+      "endSlot": 0
+    },
+    {
+      "id": "loc_1776690773528",
+      "name": {
+        "ja": "シェムリアップ／カンポット",
+        "en": "",
+        "es": ""
+      },
+      "color": "#d35400",
+      "startSlot": 1,
+      "endSlot": 1
+    },
+    {
+      "id": "loc_1776007775859",
+      "name": {
+        "ja": "ダラット／ダナン／ホイアン",
+        "en": "",
+        "es": ""
+      },
+      "color": "#c0392b",
+      "startSlot": 2,
+      "endSlot": 3
+    },
+    {
       "id": "loc_1",
       "name": {
         "ja": "東京",
@@ -363,13 +379,35 @@
     {
       "id": "loc_1797400000001",
       "name": {
-        "ja": "イスタンブール／トゥルク",
-        "en": "Istanbul / Turku",
-        "es": "Estambul / Turku"
+        "ja": "イスタンブール／ビリニュス",
+        "en": "Istanbul / Vilnius",
+        "es": "Estambul / Vilna"
       },
       "color": "#8e44ad",
       "startSlot": 5,
       "endSlot": 5
+    },
+    {
+      "id": "loc_1797500000002",
+      "name": {
+        "ja": "ビリニュス／タリン",
+        "en": "Vilnius / Tallinn",
+        "es": "Vilna / Tallin"
+      },
+      "color": "#f39c12",
+      "startSlot": 6,
+      "endSlot": 6
+    },
+    {
+      "id": "loc_1797500000003",
+      "name": {
+        "ja": "トゥルク",
+        "en": "Turku",
+        "es": "Turku"
+      },
+      "color": "#27ae60",
+      "startSlot": 7,
+      "endSlot": 7
     },
     {
       "id": "loc_3",
@@ -379,8 +417,17 @@
         "es": "Vilna"
       },
       "color": "#f39c12",
-      "startSlot": 6,
+      "startSlot": 8,
       "endSlot": 13
+    },
+    {
+      "id": "loc_1797433818392",
+      "name": {
+        "ja": "クライペダ"
+      },
+      "color": "#f39c12",
+      "startSlot": 10,
+      "endSlot": 11
     },
     {
       "id": "loc_5",
@@ -402,40 +449,7 @@
       },
       "color": "#16a085",
       "startSlot": 17,
-      "endSlot": 18
-    },
-    {
-      "id": "loc_1776690773528",
-      "name": {
-        "ja": "シェムリアップ／カンポット",
-        "en": "",
-        "es": ""
-      },
-      "color": "#d35400",
-      "startSlot": 0,
-      "endSlot": 0
-    },
-    {
-      "id": "loc_1797400000002",
-      "name": {
-        "ja": "シャルジャ",
-        "en": "Sharjah",
-        "es": "Sharjah"
-      },
-      "color": "#d4880c",
-      "startSlot": 20,
-      "endSlot": 20
-    },
-    {
-      "id": "loc_1776007775859",
-      "name": {
-        "ja": "ダラット／ダナン／ホイアン",
-        "en": "",
-        "es": ""
-      },
-      "color": "#c0392b",
-      "startSlot": 1,
-      "endSlot": 2
+      "endSlot": 22
     },
     {
       "id": "loc_1776001040889",
@@ -447,15 +461,6 @@
       "color": "#2980b9",
       "startSlot": 23,
       "endSlot": 23
-    },
-    {
-      "id": "loc_1797433818392",
-      "name": {
-        "ja": "クライペダ"
-      },
-      "color": "#f39c12",
-      "startSlot": 10,
-      "endSlot": 11
     }
   ],
   "collapsed": {
