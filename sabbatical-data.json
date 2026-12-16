@@ -3,6 +3,15 @@
   "startMonth": 4,
   "categories": [
     {
+      "id": "c2",
+      "name": {
+        "ja": "海外滞在・訪問",
+        "en": "Travel & Visits",
+        "es": "Viajes y Visitas"
+      },
+      "color": "#b8590c"
+    },
+    {
       "id": "c_1779892300049",
       "name": {
         "ja": "打ち合わせ",
@@ -19,15 +28,6 @@
         "es": "Investigación"
       },
       "color": "#3c5a9a"
-    },
-    {
-      "id": "c2",
-      "name": {
-        "ja": "海外滞在・訪問",
-        "en": "Travel & Visits",
-        "es": "Viajes y Visitas"
-      },
-      "color": "#b8590c"
     },
     {
       "id": "c3",
