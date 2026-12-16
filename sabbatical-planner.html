@@ -671,9 +671,10 @@ let ghPollTimer=null;
 let ghLastContent='';
 
 function ghApi(path,opts={}){
+  const prefix=ghToken.startsWith('github_pat_')?'Bearer':'token';
   return fetch(`https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/contents/${path}`,{
     ...opts,
-    headers:{'Authorization':'token '+ghToken,'Accept':'application/vnd.github.v3+json',...(opts.headers||{})}
+    headers:{'Authorization':prefix+' '+ghToken,'Accept':'application/vnd.github.v3+json','Content-Type':'application/json',...(opts.headers||{})}
   });
 }
 
@@ -704,7 +705,8 @@ async function connectGitHub(){
       await ghSave();
       toast('GitHubにデータファイルを作成しました');
     }else{
-      throw new Error('API error: '+res.status);
+      const body=await res.text();
+      throw new Error(res.status+': '+body.slice(0,200));
     }
     try{localStorage.setItem(GH_TOKEN_KEY,token)}catch(e){}
     ghStartPolling();
@@ -712,7 +714,7 @@ async function connectGitHub(){
   }catch(e){
     console.warn('GitHub connect failed:',e);
     ghToken=null;
-    toast('GitHub接続に失敗しました。トークンを確認してください');
+    toast('GitHub接続失敗: '+e.message.slice(0,100));
   }
 }
 
