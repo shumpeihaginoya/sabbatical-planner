@@ -176,9 +176,18 @@ body{font-family:'Noto Sans JP','Outfit',sans-serif;background:var(--bg);color:v
 .bar-handle.right{right:0;border-radius:0 11px 11px 0}
 .bar-handle:hover{background:rgba(255,255,255,.25)}
 
-/* Half-month sub-grid lines */
+/* Quarter-month sub-grid lines */
 .half-cell{position:relative;min-height:30px;cursor:crosshair}
-.half-cell::after{content:'';position:absolute;top:6px;bottom:6px;left:50%;width:1px;background:var(--border-l);opacity:.4;pointer-events:none}
+.half-cell .q-line{position:absolute;top:6px;bottom:6px;width:1px;background:var(--border-l);opacity:.4;pointer-events:none}
+.half-cell .q-line.q1{left:25%}.half-cell .q-line.q2{left:50%;opacity:.6}.half-cell .q-line.q3{left:75%}
+
+/* Budget markers */
+.loc-budget-marker{position:absolute;font-size:7px;color:rgba(255,255,255,.9);text-shadow:0 1px 1px rgba(0,0,0,.4);pointer-events:auto;cursor:pointer;z-index:4;display:flex;align-items:center;gap:1px;white-space:nowrap;line-height:1}
+.loc-budget-marker.start-marker{left:1px;top:-1px}
+.loc-budget-marker.end-marker{right:1px;top:-1px}
+.budget-popup{position:fixed;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-s);padding:8px;box-shadow:var(--shadow);z-index:200;min-width:140px}
+.budget-popup label{display:flex;align-items:center;gap:6px;font-size:11px;padding:3px 0;cursor:pointer}
+.budget-popup input[type=checkbox]{accent-color:var(--accent)}
 
 /* Add row */
 .add-row{display:grid;min-height:32px;cursor:pointer;transition:background .12s}
@@ -252,6 +261,7 @@ body{font-family:'Noto Sans JP','Outfit',sans-serif;background:var(--bg);color:v
       <option value="en">🇺🇸 English</option>
       <option value="es">🇲🇽 Español</option>
     </select>
+    <button class="hbtn" onclick="openBudgetModal()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg><span data-t="budgetMenu"></span></button>
     <button class="hbtn" onclick="takeScreenshot()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M3 9h2M19 9h2M9 3v2M9 19v2"/></svg><span data-t="screenshot"></span></button>
     <button class="hbtn" onclick="exportData()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span data-t="export"></span></button>
     <button class="hbtn" onclick="document.getElementById('import-file').click()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg><span data-t="import"></span></button>
@@ -344,6 +354,20 @@ body{font-family:'Noto Sans JP','Outfit',sans-serif;background:var(--bg);color:v
 </div>
 </div>
 
+<!-- Budget Modal -->
+<div class="modal-ov" id="budget-modal" onclick="safeCloseOverlay(event,'budget-modal',closeBudgetModal)">
+<div class="modal">
+  <div class="modal-h"><h2><span data-t="budgetMenu"></span></h2><button class="modal-x" onclick="closeBudgetModal()">×</button></div>
+  <div class="modal-b">
+    <div style="display:flex;gap:6px;margin-bottom:8px;font-size:10px;color:var(--text-l)"><span style="flex:1" data-t="budgetName"></span><span style="width:50px;text-align:center" data-t="budgetAbbrev"></span><span style="width:30px"></span></div>
+    <div id="budget-list"></div>
+  </div>
+  <div class="modal-f">
+    <button class="btn btn-p" onclick="closeBudgetModal()" data-t="cancel"></button>
+  </div>
+</div>
+</div>
+
 <div class="toast" id="toast"></div>
 
 <script>
@@ -390,8 +414,9 @@ const I18N={
     // Months
     mo:['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'],
     moSel:['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'],
-    halfFirst:'上旬',halfSecond:'下旬',
+    qSlot:['上旬','中旬前','中旬後','下旬'],
     q:['Q1','Q2','Q3','Q4'],
+    budgetMenu:'予算項目',budgetName:'項目名',budgetAbbrev:'略称',
     // Default categories
     defCats:['研究','海外滞在・訪問','スキル習得・勉強','個人プロジェクト・趣味'],
   },
@@ -429,8 +454,9 @@ const I18N={
     tAchieved:'🏆 Done',tAchievedTip:'Done! Click to undo',tNotYet:'☆',tNotYetTip:'Mark as done',
     mo:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
     moSel:['January','February','March','April','May','June','July','August','September','October','November','December'],
-    halfFirst:'early',halfSecond:'late',
+    qSlot:['early','mid-early','mid-late','late'],
     q:['Q1','Q2','Q3','Q4'],
+    budgetMenu:'Budget Items',budgetName:'Item name',budgetAbbrev:'Abbreviation',
     defCats:['Research','Travel & Visits','Skill Development','Personal Projects'],
   },
   es:{
@@ -467,8 +493,9 @@ const I18N={
     tAchieved:'🏆 Logrado',tAchievedTip:'¡Logrado! Clic para deshacer',tNotYet:'☆',tNotYetTip:'Marcar como logrado',
     mo:['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'],
     moSel:['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'],
-    halfFirst:'1ª quincena',halfSecond:'2ª quincena',
+    qSlot:['1ª sem','2ª sem','3ª sem','4ª sem'],
     q:['T1','T2','T3','T4'],
+    budgetMenu:'Presupuesto',budgetName:'Nombre',budgetAbbrev:'Abreviatura',
     defCats:['Investigación','Viajes y Visitas','Desarrollo de habilidades','Proyectos personales'],
   }
 };
@@ -520,6 +547,7 @@ async function autoTranslate(){
   S.categories.forEach(c=>collect(c,'name'));
   S.items.forEach(it=>{collect(it,'title');collect(it,'notes')});
   S.locItems.forEach(loc=>collect(loc,'name'));
+  if(S.budgets)S.budgets.forEach(b=>{collect(b,'name');collect(b,'abbrev')});
 
   if(tasks.length===0)return;
   isTranslating=true;
@@ -617,8 +645,14 @@ let S={
     {id:'c4',name:{ja:'個人プロジェクト・趣味',en:'Personal Projects',es:'Proyectos personales'},color:'#1a7a6d'},
   ],
   items:[],
-  locItems:[], // {id,name,color,startSlot,endSlot} — slots 0-23 (half-months)
+  locItems:[], // {id,name,color,startSlot,endSlot,startBudgets:[],endBudgets:[]} — slots 0-47 (quarter-months)
+  budgets:[
+    {id:'b1',name:{ja:'航空券',en:'Flights',es:'Vuelos'},abbrev:{ja:'✈',en:'✈',es:'✈'}},
+    {id:'b2',name:{ja:'宿泊',en:'Accommodation',es:'Alojamiento'},abbrev:{ja:'🏨',en:'🏨',es:'🏨'}},
+    {id:'b3',name:{ja:'交通費',en:'Transport',es:'Transporte'},abbrev:{ja:'🚃',en:'🚃',es:'🚃'}},
+  ],
   collapsed:{},
+  locSlotVersion:2, // 1=half-month(24), 2=quarter-month(48)
 };
 let editId=null,editCatId=null;
 let selected=new Set();
@@ -633,6 +667,7 @@ function load(){
       const d=JSON.parse(r);
       S={...S,...d};
       if(!S.locItems)S.locItems=[];
+      migrateSlots();
       // Migrate plain strings to multilingual objects
       migrateToMultilang();
     }
@@ -641,6 +676,21 @@ function load(){
   document.getElementById('set-month').value=S.startMonth;
 }
 
+function migrateSlots(){
+  if(!S.budgets)S.budgets=[
+    {id:'b1',name:{ja:'航空券',en:'Flights',es:'Vuelos'},abbrev:{ja:'✈',en:'✈',es:'✈'}},
+    {id:'b2',name:{ja:'宿泊',en:'Accommodation',es:'Alojamiento'},abbrev:{ja:'🏨',en:'🏨',es:'🏨'}},
+    {id:'b3',name:{ja:'交通費',en:'Transport',es:'Transporte'},abbrev:{ja:'🚃',en:'🚃',es:'🚃'}},
+  ];
+  if(!S.locSlotVersion||S.locSlotVersion<2){
+    S.locItems.forEach(loc=>{loc.startSlot*=2;loc.endSlot=loc.endSlot*2+1;});
+    S.locSlotVersion=2;
+  }
+  S.locItems.forEach(loc=>{
+    if(!loc.startBudgets)loc.startBudgets=[];
+    if(!loc.endBudgets)loc.endBudgets=[];
+  });
+}
 function migrateToMultilang(){
   S.categories.forEach(c=>{
     if(typeof c.name==='string'){const v=c.name;c.name={ja:v,en:'',es:''}}
@@ -698,6 +748,7 @@ async function connectGitHub(){
       if(content.categories){
         S={...S,...content};
         if(!S.locItems) S.locItems=[];
+        migrateSlots();
         migrateToMultilang();
         document.getElementById('set-year').value=S.startYear;
         document.getElementById('set-month').value=S.startMonth;
@@ -771,6 +822,7 @@ async function ghLoad(){
     if(content.categories){
       S={...S,...content};
       if(!S.locItems) S.locItems=[];
+      migrateSlots();
       migrateToMultilang();
       document.getElementById('set-year').value=S.startYear;
       document.getElementById('set-month').value=S.startMonth;
@@ -1019,15 +1071,20 @@ function renderGantt(){
   h+=`<div class="g-cell label-col" style="font-size:11px;font-weight:600;gap:6px;padding:0 12px;cursor:pointer;align-self:start;padding-top:${LOC_PAD}px" onclick="openLocModal()">${t('location')} <span style="font-size:9px;color:var(--text-l);font-weight:400">${t('locAdd')}</span></div>`;
   for(let i=0;i<12;i++){
     h+=`<div class="g-cell half-cell" data-midx="${i}" style="min-height:${rowH}px" onmousedown="startLocCreate(event,${i})" ontouchstart="startLocCreate(event,${i})">`;
+    h+=`<div class="q-line q1"></div><div class="q-line q2"></div><div class="q-line q3"></div>`;
     S.locItems.forEach(loc=>{
-      if(Math.floor(loc.startSlot/2)===i){
+      if(Math.floor(loc.startSlot/4)===i){
         const spanSlots=loc.endSlot-loc.startSlot+1;
-        const inCellOffset=(loc.startSlot%2===0)?'0%':'50%';
+        const inCellOffset=(loc.startSlot%4)*25+'%';
         const lane=locLanes[loc.id]||0;
         const topPx=locBarTop(lane);
-        h+=`<div class="loc-bar" data-locid="${loc.id}" style="--loc-color:${loc.color};left:${inCellOffset};width:calc(${spanSlots*50}% - 4px);top:${topPx}px" onmousedown="startLocMove(event,'${loc.id}')" ontouchstart="startLocMove(event,'${loc.id}')">`;
+        const sb=(loc.startBudgets||[]).map(bid=>{const b=S.budgets.find(x=>x.id===bid);return b?lt(b.abbrev):''}).filter(Boolean).join('');
+        const eb=(loc.endBudgets||[]).map(bid=>{const b=S.budgets.find(x=>x.id===bid);return b?lt(b.abbrev):''}).filter(Boolean).join('');
+        h+=`<div class="loc-bar" data-locid="${loc.id}" style="--loc-color:${loc.color};left:${inCellOffset};width:calc(${spanSlots*25}% - 4px);top:${topPx}px" onmousedown="startLocMove(event,'${loc.id}')" ontouchstart="startLocMove(event,'${loc.id}')">`;
         h+=`<div class="bar-handle left" onmousedown="startLocResize(event,'${loc.id}','left')" ontouchstart="startLocResize(event,'${loc.id}','left')"></div>`;
+        h+=`<span class="loc-budget-marker start-marker" onclick="event.stopPropagation();showBudgetPopup(event,'${loc.id}','start')" title="予算">▲${sb}</span>`;
         h+=`<span class="loc-bar-text">${esc(lt(loc.name))}</span>`;
+        h+=`<span class="loc-budget-marker end-marker" onclick="event.stopPropagation();showBudgetPopup(event,'${loc.id}','end')" title="予算">▲${eb}</span>`;
         h+=`<div class="bar-handle right" onmousedown="startLocResize(event,'${loc.id}','right')" ontouchstart="startLocResize(event,'${loc.id}','right')"></div>`;
         h+=`</div>`;
       }
@@ -1105,12 +1162,13 @@ const LOC_COLORS=['#d4880c','#c0392b','#2980b9','#27ae60','#8e44ad','#16a085','#
 let editLocId=null;
 let locSelColor=LOC_COLORS[0];
 
-// Half-month slot label
+// Quarter-month slot label
 function slotLabel(slot){
   const ms=months();
-  const mIdx=Math.floor(slot/2);
-  const half=(slot%2===0)?t('halfFirst'):t('halfSecond');
-  if(mIdx<ms.length) return `${ms[mIdx].y} ${t('moSel')[(ms[mIdx].m-1)]} ${half}`;
+  const mIdx=Math.floor(slot/4);
+  const qLabels=t('qSlot');
+  const ql=qLabels[slot%4];
+  if(mIdx<ms.length) return `${ms[mIdx].y} ${t('moSel')[(ms[mIdx].m-1)]} ${ql}`;
   return '';
 }
 
@@ -1118,7 +1176,7 @@ function populateLocSlots(){
   const startSel=document.getElementById('lm-start');
   const endSel=document.getElementById('lm-end');
   startSel.innerHTML='';endSel.innerHTML='';
-  for(let s=0;s<24;s++){
+  for(let s=0;s<48;s++){
     const label=slotLabel(s);
     startSel.innerHTML+=`<option value="${s}">${label}</option>`;
     endSel.innerHTML+=`<option value="${s}">${label}</option>`;
@@ -1168,7 +1226,7 @@ function saveLocItem(){
     const loc=S.locItems.find(l=>l.id===editLocId);
     if(loc){ltSet(loc,'name',nameVal);loc.color=locSelColor;loc.startSlot=ss;loc.endSlot=es;toast(t('tUpdated'))}
   }else{
-    const nl={id:'loc_'+Date.now(),name:{},color:locSelColor,startSlot:ss,endSlot:es};
+    const nl={id:'loc_'+Date.now(),name:{},color:locSelColor,startSlot:ss,endSlot:es,startBudgets:[],endBudgets:[]};
     nl.name[lang]=nameVal;
     S.locItems.push(nl);toast(t('tAdded'));
   }
@@ -1250,7 +1308,7 @@ function locMoveMove(e){
   let newStart=slot-locDragMove_.offset;
   let newEnd=newStart+locDragMove_.span;
   if(newStart<0){newStart=0;newEnd=locDragMove_.span}
-  if(newEnd>23){newEnd=23;newStart=23-locDragMove_.span}
+  if(newEnd>47){newEnd=47;newStart=47-locDragMove_.span}
   if(newStart!==loc.startSlot){
     loc.startSlot=newStart;loc.endSlot=newEnd;
     locDragMove_.moved=true;
@@ -1270,7 +1328,7 @@ function locMoveEnd(){
   else if(locId) openLocModal(locId);
 }
 
-// Get half-month slot (0-23) from mouse X position
+// Get quarter-month slot (0-47) from mouse X position
 function getSlotFromX(e,locId){
   const x=e.touches?e.touches[0].clientX:e.clientX;
   const row=document.getElementById('loc-row');
@@ -1280,8 +1338,10 @@ function getSlotFromX(e,locId){
     const r=cell.getBoundingClientRect();
     if(x>=r.left&&x<=r.right){
       const midx=parseInt(cell.dataset.midx);
-      const mid=(r.left+r.right)/2;
-      return midx*2+(x>=mid?1:0);
+      const w=r.width/4;
+      const off=x-r.left;
+      const q=Math.min(3,Math.floor(off/w));
+      return midx*4+q;
     }
   }
   return -1;
@@ -1311,17 +1371,17 @@ function updateLocBarDOM(locId){
   });
 
   // Add the new/moved bar
-  const startCellIdx=Math.floor(loc.startSlot/2);
+  const startCellIdx=Math.floor(loc.startSlot/4);
   const cells=row.querySelectorAll('.half-cell');
   const startCell=cells[startCellIdx];if(!startCell)return;
   const spanSlots=loc.endSlot-loc.startSlot+1;
-  const inCellOffset=(loc.startSlot%2===0)?'0%':'50%';
+  const inCellOffset=(loc.startSlot%4)*25+'%';
   const lane=locLanes[locId]||0;
   const topPx=locBarTop(lane);
   const bar=document.createElement('div');
   bar.className='loc-bar';
   bar.dataset.locid=locId;
-  bar.style.cssText=`--loc-color:${loc.color};left:${inCellOffset};width:calc(${spanSlots*50}% - 4px);top:${topPx}px`;
+  bar.style.cssText=`--loc-color:${loc.color};left:${inCellOffset};width:calc(${spanSlots*25}% - 4px);top:${topPx}px`;
   bar.onmousedown=(ev)=>startLocMove(ev,loc.id);
   bar.ontouchstart=(ev)=>startLocMove(ev,loc.id);
   const hl=document.createElement('div');hl.className='bar-handle left';
@@ -1345,8 +1405,10 @@ function getSlotFromAddRow(e){
     const r=cell.getBoundingClientRect();
     if(x>=r.left&&x<=r.right){
       const midx=parseInt(cell.dataset.midx);
-      const mid=(r.left+r.right)/2;
-      return midx*2+(x>=mid?1:0);
+      const w=r.width/4;
+      const off=x-r.left;
+      const q=Math.min(3,Math.floor(off/w));
+      return midx*4+q;
     }
   }
   return -1;
@@ -1383,14 +1445,14 @@ function updateLocCreatePreview(){
   const row=document.getElementById('loc-row');
   if(!row)return;
   const cells=row.querySelectorAll('.half-cell');
-  const startCellIdx=Math.floor(s/2);
+  const startCellIdx=Math.floor(s/4);
   const startCell=cells[startCellIdx];
   if(!startCell)return;
   const spanSlots=en-s+1;
-  const inCellOffset=(s%2===0)?'0%':'50%';
+  const inCellOffset=(s%4)*25+'%';
   const preview=document.createElement('div');
   preview.className='loc-create-preview';
-  preview.style.cssText=`position:absolute;top:0;bottom:0;margin:auto 0;height:16px;border-radius:4px;background:var(--accent);opacity:.35;left:${inCellOffset};width:calc(${spanSlots*50}% - 4px);pointer-events:none;z-index:1`;
+  preview.style.cssText=`position:absolute;top:0;bottom:0;margin:auto 0;height:16px;border-radius:4px;background:var(--accent);opacity:.35;left:${inCellOffset};width:calc(${spanSlots*25}% - 4px);pointer-events:none;z-index:1`;
   startCell.style.position='relative';
   startCell.appendChild(preview);
 }
@@ -1879,7 +1941,7 @@ function importData(e){
   const f=e.target.files[0];if(!f)return;
   const r=new FileReader();r.onload=ev=>{
     try{const d=JSON.parse(ev.target.result);if(d.categories){S={...S,...d};if(!S.locItems)S.locItems=[];
-      migrateToMultilang();
+      migrateSlots();migrateToMultilang();
       document.getElementById('set-year').value=S.startYear;document.getElementById('set-month').value=S.startMonth;
       render();toast(t('tImported'));autoTranslate()}else toast(t('tInvalidFile'))
     }catch(err){toast(t('tLoadFail'))}
@@ -1891,7 +1953,7 @@ function toast(m){const t=document.getElementById('toast');t.textContent=m;t.cla
 
 document.getElementById('set-year').addEventListener('change',render);
 document.getElementById('set-month').addEventListener('change',render);
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal();closeCatModal();closeLocModal()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal();closeCatModal();closeLocModal();closeBudgetModal();closeBudgetPopup()}});
 
 // ===== Init =====
 const savedLang=localStorage.getItem('sab-lang');
@@ -1927,18 +1989,85 @@ if(S.items.length===0&&S.locItems.length===0){
     {id:'ms_1797400000003',title:{ja:'Helen＠ルツェルン大学',en:'',es:''},catId:'c_1779892300049',startIdx:4,endIdx:4,notes:{ja:'仮。ヴィリニュス滞在中に訪問。特定国派遣が採択されたら、RCLの了承を先に確かめる',en:'',es:''},done:false},
   ];
   S.locItems=[
-    {id:'loc_1',name:{ja:'東京',en:'Tokyo',es:'Tokio'},color:'#2980b9',startSlot:4,endSlot:4},
-    {id:'loc_1797400000001',name:{ja:'イスタンブール／トゥルク／タリン',en:'Istanbul / Turku / Tallinn',es:'Estambul / Turku / Tallin'},color:'#8e44ad',startSlot:5,endSlot:5},
-    {id:'loc_3',name:{ja:'ビリニュス',en:'Vilnius',es:'Vilna'},color:'#f39c12',startSlot:6,endSlot:13},
-    {id:'loc_5',name:{ja:'東京',en:'Tokyo',es:'Tokio'},color:'#2980b9',startSlot:14,endSlot:14},
-    {id:'loc_2',name:{ja:'チェンマイ',en:'',es:''},color:'#2c3e50',startSlot:15,endSlot:16},
-    {id:'loc_4',name:{ja:'メキシコ',en:'Mexico',es:'México'},color:'#16a085',startSlot:17,endSlot:18},
-    {id:'loc_1776690773528',name:{ja:'シェムリアップ／カンポット',en:'',es:''},color:'#d35400',startSlot:19,endSlot:19},
-    {id:'loc_1797400000002',name:{ja:'シャルジャ',en:'Sharjah',es:'Sharjah'},color:'#d4880c',startSlot:20,endSlot:20},
-    {id:'loc_1776007775859',name:{ja:'ダラット／ダナン／ホイアン',en:'',es:''},color:'#c0392b',startSlot:21,endSlot:22},
-    {id:'loc_1776001040889',name:{ja:'東京',en:'Tokyo',es:'Tokio'},color:'#2980b9',startSlot:23,endSlot:23},
+    {id:'loc_1',name:{ja:'東京',en:'Tokyo',es:'Tokio'},color:'#2980b9',startSlot:8,endSlot:11,startBudgets:[],endBudgets:[]},
+    {id:'loc_1797400000001',name:{ja:'イスタンブール／トゥルク／タリン',en:'Istanbul / Turku / Tallinn',es:'Estambul / Turku / Tallin'},color:'#8e44ad',startSlot:12,endSlot:15,startBudgets:[],endBudgets:[]},
+    {id:'loc_3',name:{ja:'ビリニュス',en:'Vilnius',es:'Vilna'},color:'#f39c12',startSlot:16,endSlot:31,startBudgets:[],endBudgets:[]},
+    {id:'loc_5',name:{ja:'東京',en:'Tokyo',es:'Tokio'},color:'#2980b9',startSlot:32,endSlot:35,startBudgets:[],endBudgets:[]},
+    {id:'loc_2',name:{ja:'チェンマイ',en:'',es:''},color:'#2c3e50',startSlot:36,endSlot:39,startBudgets:[],endBudgets:[]},
+    {id:'loc_4',name:{ja:'メキシコ',en:'Mexico',es:'México'},color:'#16a085',startSlot:40,endSlot:43,startBudgets:[],endBudgets:[]},
+    {id:'loc_1776690773528',name:{ja:'シェムリアップ／カンポット',en:'',es:''},color:'#d35400',startSlot:44,endSlot:45,startBudgets:[],endBudgets:[]},
+    {id:'loc_1797400000002',name:{ja:'シャルジャ',en:'Sharjah',es:'Sharjah'},color:'#d4880c',startSlot:40,endSlot:43,startBudgets:[],endBudgets:[]},
+    {id:'loc_1776007775859',name:{ja:'ダラット／ダナン／ホイアン',en:'',es:''},color:'#c0392b',startSlot:44,endSlot:47,startBudgets:[],endBudgets:[]},
+    {id:'loc_1776001040889',name:{ja:'東京',en:'Tokyo',es:'Tokio'},color:'#2980b9',startSlot:46,endSlot:47,startBudgets:[],endBudgets:[]},
   ];
 }
+// ===== Budget System =====
+let budgetPopupEl=null;
+
+function showBudgetPopup(e,locId,side){
+  e.preventDefault();e.stopPropagation();
+  closeBudgetPopup();
+  const loc=S.locItems.find(l=>l.id===locId);if(!loc)return;
+  const arr=side==='start'?(loc.startBudgets||[]):(loc.endBudgets||[]);
+  const popup=document.createElement('div');
+  popup.className='budget-popup';
+  popup.innerHTML=S.budgets.map(b=>{
+    const checked=arr.includes(b.id)?'checked':'';
+    return `<label><input type="checkbox" ${checked} onchange="toggleLocBudget('${locId}','${side}','${b.id}',this.checked)">${lt(b.abbrev)} ${esc(lt(b.name))}</label>`;
+  }).join('');
+  document.body.appendChild(popup);
+  const rect=e.target.getBoundingClientRect();
+  popup.style.left=Math.min(rect.left,window.innerWidth-popup.offsetWidth-8)+'px';
+  popup.style.top=(rect.bottom+4)+'px';
+  budgetPopupEl=popup;
+  setTimeout(()=>document.addEventListener('click',closeBudgetPopup,{once:true}),10);
+}
+function closeBudgetPopup(){
+  if(budgetPopupEl){budgetPopupEl.remove();budgetPopupEl=null}
+}
+function toggleLocBudget(locId,side,budgetId,checked){
+  const loc=S.locItems.find(l=>l.id===locId);if(!loc)return;
+  const key=side==='start'?'startBudgets':'endBudgets';
+  if(!loc[key])loc[key]=[];
+  if(checked){if(!loc[key].includes(budgetId))loc[key].push(budgetId)}
+  else{loc[key]=loc[key].filter(id=>id!==budgetId)}
+  save();render();
+}
+
+// Budget management modal
+function openBudgetModal(){
+  let h='';
+  S.budgets.forEach((b,i)=>{
+    h+=`<div style="display:flex;gap:6px;align-items:center;margin-bottom:8px">
+      <input style="flex:1;padding:4px 6px;border:1px solid var(--border);border-radius:4px;font:12px inherit" value="${esc(lt(b.name))}" onchange="updateBudgetField(${i},'name',this.value)">
+      <input style="width:50px;padding:4px 6px;border:1px solid var(--border);border-radius:4px;font:12px inherit;text-align:center" value="${esc(lt(b.abbrev))}" onchange="updateBudgetField(${i},'abbrev',this.value)">
+      <button class="btn btn-d" style="padding:4px 8px;font-size:11px" onclick="removeBudget(${i})">✕</button>
+    </div>`;
+  });
+  h+=`<button class="btn btn-s" style="width:100%;margin-top:4px" onclick="addBudget()">＋ 追加</button>`;
+  document.getElementById('budget-list').innerHTML=h;
+  document.getElementById('budget-modal').classList.add('open');
+}
+function closeBudgetModal(){document.getElementById('budget-modal').classList.remove('open')}
+function updateBudgetField(idx,field,val){
+  if(S.budgets[idx]){ltSet(S.budgets[idx],field,val);save()}
+}
+function addBudget(){
+  const nb={id:'b_'+Date.now(),name:{},abbrev:{}};
+  nb.name[lang]='新しい項目';nb.abbrev[lang]='●';
+  S.budgets.push(nb);save();openBudgetModal();
+}
+function removeBudget(idx){
+  const bid=S.budgets[idx]?.id;if(!bid)return;
+  S.budgets.splice(idx,1);
+  // Remove references from locItems
+  S.locItems.forEach(loc=>{
+    if(loc.startBudgets)loc.startBudgets=loc.startBudgets.filter(id=>id!==bid);
+    if(loc.endBudgets)loc.endBudgets=loc.endBudgets.filter(id=>id!==bid);
+  });
+  save();openBudgetModal();render();
+}
+
 // ===== Floating Tooltip =====
 let tipEl=null;
 function initTooltips(){
