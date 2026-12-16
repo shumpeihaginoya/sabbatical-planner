@@ -94,6 +94,11 @@ body{font-family:'Noto Sans JP','Outfit',sans-serif;background:var(--bg);color:v
 .cat-hdr{cursor:pointer;user-select:none;transition:background .12s}
 .cat-hdr:hover{background:var(--surface-alt)}
 .cat-hdr .g-cell.label-col{gap:8px;padding:0 12px}
+.drag-handle{cursor:grab;color:var(--text-l);font-size:11px;padding:0 2px;flex-shrink:0;user-select:none}
+.drag-handle:hover{color:var(--text)}
+.drag-handle:active{cursor:grabbing}
+.drag-over-top{box-shadow:inset 0 2px 0 var(--accent)}
+.drag-over-bot{box-shadow:inset 0 -2px 0 var(--accent)}
 .cat-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0}
 .cat-name{font-size:13px;font-weight:600;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;position:relative}
 .cat-cnt{font-size:10px;color:var(--text-l);background:var(--surface-alt);padding:1px 7px;border-radius:10px}
@@ -917,6 +922,82 @@ function renderProgress(){
   document.getElementById('pcards').innerHTML=h;
 }
 
+// ===== Drag & Drop (Categories and Items) =====
+let dragType=null; // 'cat' or 'item'
+let dragId=null;
+let dragFromCat=null;
+
+function dragCatStart(e,catId){
+  e.stopPropagation();
+  dragType='cat'; dragId=catId; dragFromCat=null;
+  e.dataTransfer.effectAllowed='move';
+  e.dataTransfer.setData('text/plain',catId);
+}
+function dragItemStart(e,itemId,catId){
+  e.stopPropagation();
+  dragType='item'; dragId=itemId; dragFromCat=catId;
+  e.dataTransfer.effectAllowed='move';
+  e.dataTransfer.setData('text/plain',itemId);
+}
+function dragOver(e){
+  e.preventDefault();
+  e.dataTransfer.dropEffect='move';
+  const row=e.currentTarget;
+  row.classList.remove('drag-over-top','drag-over-bot');
+  const rect=row.getBoundingClientRect();
+  if(e.clientY<rect.top+rect.height/2) row.classList.add('drag-over-top');
+  else row.classList.add('drag-over-bot');
+}
+function dragLeave(e){
+  e.currentTarget.classList.remove('drag-over-top','drag-over-bot');
+}
+
+function dropCat(e,targetCatId){
+  e.preventDefault();
+  e.currentTarget.classList.remove('drag-over-top','drag-over-bot');
+  if(dragType==='cat'&&dragId!==targetCatId){
+    const from=S.categories.findIndex(c=>c.id===dragId);
+    let to=S.categories.findIndex(c=>c.id===targetCatId);
+    if(from<0||to<0)return;
+    const rect=e.currentTarget.getBoundingClientRect();
+    if(e.clientY>=rect.top+rect.height/2) to++;
+    if(from<to) to--;
+    const [moved]=S.categories.splice(from,1);
+    S.categories.splice(to,0,moved);
+    save();render();
+  }else if(dragType==='item'){
+    // Drop item onto a category header → move item to that category
+    const item=S.items.find(i=>i.id===dragId);
+    if(item){
+      item.catId=targetCatId;
+      save();render();
+    }
+  }
+  dragType=null;dragId=null;dragFromCat=null;
+}
+
+function dropItem(e,targetItemId,targetCatId){
+  e.preventDefault();
+  e.currentTarget.classList.remove('drag-over-top','drag-over-bot');
+  if(dragType!=='item'||dragId===targetItemId){dragType=null;return}
+  const item=S.items.find(i=>i.id===dragId);
+  if(!item){dragType=null;return}
+  // Move to target category
+  item.catId=targetCatId;
+  // Reorder within category
+  const catItems=S.items.filter(i=>i.catId===targetCatId);
+  const fromIdx=S.items.indexOf(item);
+  const targetItem=S.items.find(i=>i.id===targetItemId);
+  let toIdx=S.items.indexOf(targetItem);
+  const rect=e.currentTarget.getBoundingClientRect();
+  if(e.clientY>=rect.top+rect.height/2) toIdx++;
+  S.items.splice(fromIdx,1);
+  if(fromIdx<toIdx) toIdx--;
+  S.items.splice(toIdx,0,item);
+  save();render();
+  dragType=null;dragId=null;dragFromCat=null;
+}
+
 function renderGantt(){
   const ms=months(),ct=colTpl();
   let h='';
@@ -960,8 +1041,8 @@ function renderGantt(){
     const ci=S.items.filter(i=>i.catId===cat.id);
     const col=S.collapsed[cat.id];
 
-    h+=`<div class="g-row cat-hdr" style="grid-template-columns:${ct};border-bottom:1px solid var(--border-l)" onclick="toggleCat('${cat.id}')">`;
-    h+=`<div class="g-cell label-col"><div class="cat-dot" style="background:${cat.color}"></div><div class="cat-name" data-tip="${esc(lt(cat.name))}">${esc(lt(cat.name))}</div><div class="cat-cnt">${ci.length}</div><div class="cat-actions"><button onclick="event.stopPropagation();openCatModal('${cat.id}')" title="✎">✎</button></div><div class="cat-toggle ${col?'collapsed':''}">▼</div></div>`;
+    h+=`<div class="g-row cat-hdr" data-catid="${cat.id}" style="grid-template-columns:${ct};border-bottom:1px solid var(--border-l)" onclick="toggleCat('${cat.id}')" ondragover="dragOver(event)" ondrop="dropCat(event,'${cat.id}')" ondragleave="dragLeave(event)">`;
+    h+=`<div class="g-cell label-col"><span class="drag-handle" draggable="true" ondragstart="dragCatStart(event,'${cat.id}')" title="並べ替え">⠿</span><div class="cat-dot" style="background:${cat.color}"></div><div class="cat-name" data-tip="${esc(lt(cat.name))}">${esc(lt(cat.name))}</div><div class="cat-cnt">${ci.length}</div><div class="cat-actions"><button onclick="event.stopPropagation();openCatModal('${cat.id}')" title="✎">✎</button></div><div class="cat-toggle ${col?'collapsed':''}">▼</div></div>`;
     for(let i=0;i<12;i++) h+=`<div class="g-cell"></div>`;
     h+=`</div>`;
 
@@ -980,10 +1061,11 @@ function renderGantt(){
 
 function renderItemRow(item,ms,ct,cat){
   const isSel=selected.has(item.id);
-  let h=`<div class="g-row item-row ${isSel?'selected':''}" style="grid-template-columns:${ct}" data-item="${item.id}">`;
+  let h=`<div class="g-row item-row ${isSel?'selected':''}" style="grid-template-columns:${ct}" data-item="${item.id}" ondragover="dragOver(event)" ondrop="dropItem(event,'${item.id}','${item.catId}')" ondragleave="dragLeave(event)">`;
 
   // Label col
   h+=`<div class="g-cell label-col"><div class="item-label">`;
+  h+=`<span class="drag-handle" draggable="true" ondragstart="dragItemStart(event,'${item.id}','${item.catId}')" title="並べ替え">⠿</span>`;
   // Checkbox for selection
   h+=`<input type="checkbox" ${isSel?'checked':''} onchange="toggleSelect('${item.id}',this.checked)">`;
   // Completion badge or button
