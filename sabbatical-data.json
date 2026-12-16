@@ -5,25 +5,25 @@
     {
       "id": "c1",
       "name": {
-        "ja": "研究",
+        "ja": "ç ç©¶",
         "en": "Research",
-        "es": "Investigación"
+        "es": "InvestigaciÃ³n"
       },
       "color": "#3c5a9a"
     },
     {
       "id": "c2",
       "name": {
-        "ja": "ネットワーキング",
+        "ja": "ãããã¯ã¼ã­ã³ã°",
         "en": "Networking",
-        "es": "Redes académicas"
+        "es": "Redes acadÃ©micas"
       },
       "color": "#b8590c"
     },
     {
       "id": "c3",
       "name": {
-        "ja": "スキル習得",
+        "ja": "ã¹ã­ã«ç¿å¾",
         "en": "Skill Development",
         "es": "Desarrollo de habilidades"
       },
@@ -32,9 +32,9 @@
     {
       "id": "c4",
       "name": {
-        "ja": "生活・手続き",
+        "ja": "çæ´»ã»æç¶ã",
         "en": "Admin & Life",
-        "es": "Trámites y vida"
+        "es": "TrÃ¡mites y vida"
       },
       "color": "#1a7a6d"
     }
@@ -43,49 +43,49 @@
     {
       "id": "ms_1",
       "title": {
-        "ja": "受入先との研究計画策定",
+        "ja": "åå¥åã¨ã®ç ç©¶è¨ç»ç­å®",
         "en": "Develop research plan with host",
-        "es": "Elaborar plan de investigación con anfitrión"
+        "es": "Elaborar plan de investigaciÃ³n con anfitriÃ³n"
       },
       "catId": "c1",
       "startIdx": 0,
       "endIdx": 1,
       "notes": {
-        "ja": "共同研究テーマの確定",
+        "ja": "å±åç ç©¶ãã¼ãã®ç¢ºå®",
         "en": "Finalize collaboration themes",
-        "es": "Definir temas de colaboración"
+        "es": "Definir temas de colaboraciÃ³n"
       },
       "done": false
     },
     {
       "id": "ms_2",
       "title": {
-        "ja": "論文A 執筆・投稿",
+        "ja": "è«æA å·ç­ã»æç¨¿",
         "en": "Write & submit Paper A",
-        "es": "Redactar y enviar Artículo A"
+        "es": "Redactar y enviar ArtÃ­culo A"
       },
       "catId": "c1",
       "startIdx": 1,
       "endIdx": 4,
       "notes": {
-        "ja": "受入先の共著者とレビュー",
+        "ja": "åå¥åã®å±èèã¨ã¬ãã¥ã¼",
         "en": "Review with host co-authors",
-        "es": "Revisión con coautores anfitriones"
+        "es": "RevisiÃ³n con coautores anfitriones"
       },
       "done": false
     },
     {
       "id": "ms_3",
       "title": {
-        "ja": "倫理審査申請（UK）",
+        "ja": "å«çå¯©æ»ç³è«ï¼UKï¼",
         "en": "Ethics application (UK)",
-        "es": "Solicitud de ética (UK)"
+        "es": "Solicitud de Ã©tica (UK)"
       },
       "catId": "c1",
       "startIdx": 1,
       "endIdx": 2,
       "notes": {
-        "ja": "受入先大学のIRB",
+        "ja": "åå¥åå¤§å­¦ã®IRB",
         "en": "Host university IRB",
         "es": "IRB de la universidad anfitriona"
       },
@@ -94,7 +94,7 @@
     {
       "id": "ms_4",
       "title": {
-        "ja": "実験データ収集",
+        "ja": "å®é¨ãã¼ã¿åé",
         "en": "Collect experimental data",
         "es": "Recopilar datos experimentales"
       },
@@ -102,50 +102,50 @@
       "startIdx": 3,
       "endIdx": 7,
       "notes": {
-        "ja": "受入先の実験室使用",
+        "ja": "åå¥åã®å®é¨å®¤ä½¿ç¨",
         "en": "Using host lab facilities",
-        "es": "Uso de laboratorio del anfitrión"
+        "es": "Uso de laboratorio del anfitriÃ³n"
       },
       "done": false
     },
     {
       "id": "ms_5",
       "title": {
-        "ja": "データ分析・論文B執筆",
+        "ja": "ãã¼ã¿åæã»è«æBå·ç­",
         "en": "Data analysis & write Paper B",
-        "es": "Análisis de datos y redactar Artículo B"
+        "es": "AnÃ¡lisis de datos y redactar ArtÃ­culo B"
       },
       "catId": "c1",
       "startIdx": 7,
       "endIdx": 10,
       "notes": {
-        "ja": "新データに基づく論文",
+        "ja": "æ°ãã¼ã¿ã«åºã¥ãè«æ",
         "en": "Paper based on new data",
-        "es": "Artículo basado en nuevos datos"
+        "es": "ArtÃ­culo basado en nuevos datos"
       },
       "done": false
     },
     {
       "id": "ms_6",
       "title": {
-        "ja": "受入先の研究セミナーで発表",
+        "ja": "åå¥åã®ç ç©¶ã»ããã¼ã§çºè¡¨",
         "en": "Present at host seminar series",
-        "es": "Presentar en seminarios del anfitrión"
+        "es": "Presentar en seminarios del anfitriÃ³n"
       },
       "catId": "c2",
       "startIdx": 2,
       "endIdx": 2,
       "notes": {
-        "ja": "研究紹介プレゼン",
+        "ja": "ç ç©¶ç´¹ä»ãã¬ã¼ã³",
         "en": "Research introduction talk",
-        "es": "Charla de introducción"
+        "es": "Charla de introducciÃ³n"
       },
       "done": false
     },
     {
       "id": "ms_7",
       "title": {
-        "ja": "国際学会参加・発表",
+        "ja": "å½éå­¦ä¼åå ã»çºè¡¨",
         "en": "Attend international conference",
         "es": "Asistir a conferencia internacional"
       },
@@ -153,7 +153,7 @@
       "startIdx": 5,
       "endIdx": 5,
       "notes": {
-        "ja": "BPS Annual Conference等",
+        "ja": "BPS Annual Conferenceç­",
         "en": "e.g. BPS Annual Conference",
         "es": "Ej. BPS Annual Conference"
       },
@@ -162,7 +162,7 @@
     {
       "id": "ms_8",
       "title": {
-        "ja": "他大学訪問・共同研究打合せ",
+        "ja": "ä»å¤§å­¦è¨ªåã»å±åç ç©¶æåã",
         "en": "Visit other universities",
         "es": "Visitar otras universidades"
       },
@@ -170,7 +170,7 @@
       "startIdx": 4,
       "endIdx": 8,
       "notes": {
-        "ja": "Oxford, Cambridge, Edinburgh等",
+        "ja": "Oxford, Cambridge, Edinburghç­",
         "en": "Oxford, Cambridge, Edinburgh etc.",
         "es": "Oxford, Cambridge, Edinburgh etc."
       },
@@ -179,15 +179,15 @@
     {
       "id": "ms_9",
       "title": {
-        "ja": "統計手法の習得",
+        "ja": "çµ±è¨ææ³ã®ç¿å¾",
         "en": "Learn new statistical methods",
-        "es": "Aprender nuevos métodos estadísticos"
+        "es": "Aprender nuevos mÃ©todos estadÃ­sticos"
       },
       "catId": "c3",
       "startIdx": 0,
       "endIdx": 5,
       "notes": {
-        "ja": "ベイズ推定・SEM等",
+        "ja": "ãã¤ãºæ¨å®ã»SEMç­",
         "en": "Bayesian inference, SEM etc.",
         "es": "Inferencia bayesiana, SEM etc."
       },
@@ -196,32 +196,32 @@
     {
       "id": "ms_10",
       "title": {
-        "ja": "英語論文ライティング研修",
+        "ja": "è±èªè«æã©ã¤ãã£ã³ã°ç ä¿®",
         "en": "Academic writing course",
-        "es": "Curso de redacción académica"
+        "es": "Curso de redacciÃ³n acadÃ©mica"
       },
       "catId": "c3",
       "startIdx": 1,
       "endIdx": 3,
       "notes": {
-        "ja": "大学のアカデミックスキルセンター",
+        "ja": "å¤§å­¦ã®ã¢ã«ãããã¯ã¹ã­ã«ã»ã³ã¿ã¼",
         "en": "University academic skills centre",
-        "es": "Centro de habilidades académicas"
+        "es": "Centro de habilidades acadÃ©micas"
       },
       "done": false
     },
     {
       "id": "ms_11",
       "title": {
-        "ja": "渡航準備・VISA手続き",
+        "ja": "æ¸¡èªæºåã»VISAæç¶ã",
         "en": "Travel prep & visa",
-        "es": "Preparación de viaje y visa"
+        "es": "PreparaciÃ³n de viaje y visa"
       },
       "catId": "c4",
       "startIdx": 0,
       "endIdx": 0,
       "notes": {
-        "ja": "在留届・保険・住居手配",
+        "ja": "å¨çå±ã»ä¿éºã»ä½å±æé",
         "en": "Registration, insurance, housing",
         "es": "Registro, seguro, alojamiento"
       },
@@ -230,17 +230,17 @@
     {
       "id": "ms_12",
       "title": {
-        "ja": "帰国準備・引越し",
+        "ja": "å¸°å½æºåã»å¼è¶ã",
         "en": "Return preparation",
-        "es": "Preparación de regreso"
+        "es": "PreparaciÃ³n de regreso"
       },
       "catId": "c4",
       "startIdx": 10,
       "endIdx": 10,
       "notes": {
-        "ja": "退去手続き・荷物発送",
+        "ja": "éå»æç¶ãã»è·ç©çºé",
         "en": "Move out, ship belongings",
-        "es": "Mudanza, envío de pertenencias"
+        "es": "Mudanza, envÃ­o de pertenencias"
       },
       "done": false
     }
@@ -249,7 +249,7 @@
     {
       "id": "loc_1",
       "name": {
-        "ja": "ロンドン",
+        "ja": "ã­ã³ãã³",
         "en": "London",
         "es": "Londres"
       },
@@ -260,7 +260,7 @@
     {
       "id": "loc_2",
       "name": {
-        "ja": "帰国",
+        "ja": "å¸°å½",
         "en": "Home",
         "es": "Regreso"
       },
