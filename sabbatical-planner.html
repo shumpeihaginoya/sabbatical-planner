@@ -19,7 +19,7 @@ body{font-family:'Noto Sans JP','Outfit',sans-serif;background:var(--bg);color:v
 
 .hdr{background:linear-gradient(135deg,#2a3d2c,#1b2b1d);color:#fff;padding:22px 28px;position:relative}
 .hdr::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(45deg,transparent,transparent 20px,rgba(255,255,255,.015) 20px,rgba(255,255,255,.015) 40px);pointer-events:none}
-.hdr-in{max-width:1500px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;position:relative;z-index:1;flex-wrap:wrap;gap:12px}
+.hdr-in{margin:0 auto;display:flex;justify-content:space-between;align-items:center;position:relative;z-index:1;flex-wrap:wrap;gap:12px}
 .hdr h1{font-size:20px;font-weight:700;letter-spacing:-.3px;font-family:'Outfit','Noto Sans JP',sans-serif}
 .hdr p{font-size:12px;opacity:.65;margin-top:2px}
 .hdr-btns{display:flex;gap:6px;flex-wrap:wrap}
@@ -28,13 +28,13 @@ body{font-family:'Noto Sans JP','Outfit',sans-serif;background:var(--bg);color:v
 .hbtn svg{width:13px;height:13px}
 
 .sbar{background:var(--surface);border-bottom:1px solid var(--border-l);padding:10px 28px}
-.sbar-in{max-width:1500px;margin:0 auto;display:flex;align-items:center;gap:16px;flex-wrap:wrap;font-size:13px}
+.sbar-in{margin:0 auto;display:flex;align-items:center;gap:16px;flex-wrap:wrap;font-size:13px}
 .sg{display:flex;align-items:center;gap:6px}
 .sg label{color:var(--text-m);white-space:nowrap}
 .sg select,.sg input[type=number]{padding:4px 8px;border:1px solid var(--border);border-radius:var(--radius-s);font:13px inherit;background:var(--surface);color:var(--text);line-height:1.4;height:28px}
 .sg input[type=number]{width:68px}
 
-.prog{max-width:1500px;margin:16px auto 0;padding:0 28px}
+.prog{margin:16px auto 0;padding:0 28px}
 .pcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
 .pcard{background:var(--surface);border:1px solid var(--border-l);border-radius:var(--radius);padding:14px;text-align:center}
 .pcard .pl{font-size:10px;color:var(--text-m);text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px}
@@ -44,7 +44,7 @@ body{font-family:'Noto Sans JP','Outfit',sans-serif;background:var(--bg);color:v
 .pbf{height:100%;border-radius:3px;transition:width .4s}
 
 /* Delete bar */
-.del-bar{max-width:1500px;margin:10px auto 0;padding:0 28px;display:none;align-items:center;gap:12px}
+.del-bar{margin:10px auto 0;padding:0 28px;display:none;align-items:center;gap:12px}
 .del-bar.show{display:flex}
 .del-info{font-size:13px;color:var(--text-m);flex:1}
 .del-info strong{color:var(--text)}
@@ -53,7 +53,7 @@ body{font-family:'Noto Sans JP','Outfit',sans-serif;background:var(--bg);color:v
 .del-cancel{padding:7px 16px;border:1px solid var(--border);border-radius:var(--radius-s);font:13px/1 inherit;cursor:pointer;background:var(--surface);color:var(--text);transition:.12s}
 .del-cancel:hover{background:var(--surface-alt)}
 
-.main{max-width:1500px;margin:16px auto;padding:0 28px 20px}
+.main{margin:16px auto;padding:0 28px 20px}
 .gantt{background:var(--surface);border:1px solid var(--border-l);border-radius:var(--radius);overflow-x:auto;position:relative}
 
 .g-row{display:grid;align-items:stretch;min-height:36px}
@@ -186,7 +186,7 @@ body{font-family:'Noto Sans JP','Outfit',sans-serif;background:var(--bg);color:v
 
 /* Sync bar */
 .sync-bar{background:var(--surface);border-bottom:1px solid var(--border-l);padding:8px 28px}
-.sync-in{max-width:1500px;margin:0 auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12px}
+.sync-in{margin:0 auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12px}
 .sync-status{display:flex;align-items:center;gap:6px;color:var(--text-m);flex:1;min-width:0}
 .sync-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
 .sync-dot.off{background:var(--text-l)}
@@ -279,7 +279,7 @@ body{font-family:'Noto Sans JP','Outfit',sans-serif;background:var(--bg);color:v
 </div>
 
 <div class="main"><div class="gantt" id="gantt"></div></div>
-<div class="cat-add-bar" style="max-width:1500px;margin:0 auto"><button class="cat-add-btn" onclick="addCategory()">＋ カテゴリを追加</button></div>
+<div class="cat-add-bar" style="margin:0 auto"><button class="cat-add-btn" onclick="addCategory()">＋ カテゴリを追加</button></div>
 
 <!-- Item Modal -->
 <div class="modal-ov" id="modal" onclick="safeCloseOverlay(event,'modal',closeModal)">
